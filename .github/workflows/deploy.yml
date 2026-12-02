@@ -3,8 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Também disparado por watch-wordpress.yml quando um post muda no WordPress.
   workflow_dispatch:
-  # Rebuild once a day so new WordPress posts show up without a code push.
+  # Rede de segurança: uma reconstrução por dia mesmo sem mudança.
   schedule:
     - cron: "0 10 * * *"
 
@@ -38,6 +39,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Marca do conteúdo do WordPress usado neste build. Fica no site como
+      # wp-version.txt para o watch-wordpress.yml saber se algo mudou depois.
+      # É tirada antes do build: se um post sair no meio, o próximo check refaz.
+      - name: Fingerprint WordPress content
+        run: bash scripts/wp-version.sh > wp-version.txt || echo unknown > wp-version.txt
+        env:
+          WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://thermopairhvac.flywheelsites.com/?rest_route=' }}
+          WORDPRESS_AUTH: ${{ secrets.WORDPRESS_AUTH }}
+
       # next.config.ts lê GITHUB_ACTIONS=true (definido automaticamente pelo
       # Actions) e aplica o basePath /thermopairv2.
       - name: Build (static export)
@@ -50,6 +60,9 @@ jobs:
           # crie o secret WORDPRESS_AUTH com "usuário:senha" do privacy mode.
           # Sem acesso ou sem posts publicados, o blog mostra os posts de exemplo.
           WORDPRESS_AUTH: ${{ secrets.WORDPRESS_AUTH }}
+
+      - name: Save fingerprint on the site
+        run: cp wp-version.txt out/wp-version.txt && cat out/wp-version.txt
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
