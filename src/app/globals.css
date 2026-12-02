@@ -136,8 +136,8 @@
 }
 /* ── Thermopair — Climate Care | design tokens ──────────────────────── */
 @theme {
-  --font-heading: var(--font-heading), "Libre Baskerville", Georgia, serif;
-  --font-body: var(--font-body), Inter, system-ui, sans-serif;
+  --font-heading: var(--font-heading), "Arial Narrow", system-ui, sans-serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
 
   /* Base */
   --color-thermo-ink: #131313;
@@ -206,7 +206,7 @@
   background: var(--color-paper);
 }
 .tp-page :where(h1, h2, h3, h4) {
-  font-family: var(--font-heading), "Libre Baskerville", Georgia, serif;
+  font-family: var(--font-heading), "Arial Narrow", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -284,7 +284,7 @@
 
 /* ── Bandas dark / light ────────────────────────────────────────────── */
 .thermo-page {
-  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   color: #2c2e33;
   background: #0b0b10;
 }
@@ -522,7 +522,7 @@
 
 /* ------------------------------------------------------------------ */
 /* Blog article body (HTML from WordPress)                             */
-/* Sentient for headings, Figtree for text, ruled lists, purple links. */
+/* Sofia Sans Condensed for headings, Work Sans for text, ruled lists, purple links. */
 /* ------------------------------------------------------------------ */
 .tp-prose {
   font-family: var(--font-body);

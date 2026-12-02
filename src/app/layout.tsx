@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
-import localFont from "next/font/local";
+import { Sofia_Sans_Condensed, Work_Sans } from "next/font/google";
 import "./globals.css";
 
 import { JsonLd, businessSchema } from "@/components/thermopair/Schema";
 import { IS_STAGING, OG_IMAGE_ALT, OG_IMAGE_PATH, SITE_URL } from "@/lib/site";
 
-// Corpo de texto — Figtree.
-// Servida pelo Google Fonts (mesmo desenho dos .ttf enviados, porém em woff2
-// já subsetado). Para passar a usar os arquivos locais, troque por localFont
-// apontando para public/fonts/Figtree-VariableFont_wght.ttf.
-const figtree = Figtree({
+// Corpo de texto — Work Sans (Google Fonts), para textos longos e informação.
+const workSans = Work_Sans({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
-// Títulos — Sentient, a serifa da marca (Visual Identity Guidelines).
-// Arquivos em public/fonts; Libre Baskerville/Georgia são o fallback oficial.
-const sentient = localFont({
+// Títulos — Sofia Sans Condensed (Google Fonts), para títulos e textos de
+// destaque. Teste de 2026-12: substitui a Sentient. Os arquivos da Sentient
+// continuam em public/fonts caso a marca volte para ela.
+const sofiaSans = Sofia_Sans_Condensed({
   variable: "--font-heading",
+  subsets: ["latin"],
   display: "swap",
-  src: [
-    { path: "../../public/fonts/Sentient-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/Sentient-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../../public/fonts/Sentient-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  fallback: ["Libre Baskerville", "Georgia", "serif"],
+  fallback: ["Arial Narrow", "system-ui", "sans-serif"],
 });
 
 /**
@@ -72,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${sentient.variable} h-full antialiased`}
+      className={`${workSans.variable} ${sofiaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* One business entity for the whole site; other pages reference its @id. */}

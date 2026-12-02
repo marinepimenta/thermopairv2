@@ -31,54 +31,54 @@ colors:
   err: "#b91c1c"
 typography:
   display:
-    fontFamily: "Sentient, 'Libre Baskerville', Georgia, serif"
+    fontFamily: "'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 4.6vw, 3.5rem)"
     fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Sentient, 'Libre Baskerville', Georgia, serif"
+    fontFamily: "'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 3.2vw, 2.625rem)"
     fontWeight: 500
     lineHeight: 1.12
     letterSpacing: "-0.005em"
   title:
-    fontFamily: "Sentient, 'Libre Baskerville', Georgia, serif"
+    fontFamily: "'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 700
     lineHeight: 1.3
   title-sm:
-    fontFamily: "Sentient, 'Libre Baskerville', Georgia, serif"
+    fontFamily: "'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 700
     lineHeight: 1.3
   title-lg:
-    fontFamily: "Sentient, 'Libre Baskerville', Georgia, serif"
+    fontFamily: "'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.2
   body:
-    fontFamily: "Figtree, Inter, system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
   body-sm:
-    fontFamily: "Figtree, Inter, system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
   lead:
-    fontFamily: "Figtree, Inter, system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.65
   subhead:
-    fontFamily: "Figtree, Inter, system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.4
   label:
-    fontFamily: "Figtree, Inter, system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 600
     letterSpacing: "0.08em"
@@ -174,8 +174,10 @@ The official palette is orange and purple highlights over black and light-grey b
 
 ## Typography
 
-**Headline Font:** Sentient (with Libre Baskerville, Georgia, serif)
-**Body Font:** Figtree (with Inter, system-ui, sans-serif)
+**Headline Font:** Sofia Sans Condensed (with Arial Narrow, system-ui, sans-serif)
+**Body Font:** Work Sans (with system-ui, sans-serif)
+
+> Font test, December 2026: the owners asked to replace Sentient and Figtree, which felt too "AI", with Sofia Sans Condensed for headlines and Work Sans for text. Both load from Google Fonts through next/font. The Sentient files remain in `public/fonts` in case the brand goes back. The notes below that name Sentient or Figtree describe the original pairing.
 
 **Character:** Sentient is the warm, human voice of the "Caregiver"; Figtree is the clear, functional voice of the "Hero". Libre Baskerville and Inter are the manual's alternates, used only when the primary faces are unavailable.
 
