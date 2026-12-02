@@ -10,6 +10,12 @@
  *   WORDPRESS_API_URL=https://example.flywheelsites.com/wp-json
  * Until it is set, the blog renders the sample posts in `blog-samples.ts` so
  * the pages can be designed and reviewed before the WordPress site exists.
+ *
+ * While the Flywheel site has privacy mode on, every request needs the
+ * privacy-mode login. Put it in WORDPRESS_AUTH as "username:password" (a
+ * GitHub Actions secret, never in the code). The sample posts also stay up
+ * while WordPress has no published posts or still refuses the request (401),
+ * so the live blog never goes empty.
  */
 
 import { SAMPLE_POSTS } from "./blog-samples";
@@ -97,8 +103,17 @@ type WpPost = {
   };
 };
 
+const AUTH = process.env.WORDPRESS_AUTH?.trim();
+
+class WordPressAuthError extends Error {}
+
 async function wpFetch<T>(path: string): Promise<{ data: T; totalPages: number }> {
-  const res = await fetch(`${API_URL}${path}`, { headers: { Accept: "application/json" } });
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (AUTH) headers.Authorization = `Basic ${Buffer.from(AUTH).toString("base64")}`;
+  const res = await fetch(`${API_URL}${path}`, { headers });
+  if (res.status === 401) {
+    throw new WordPressAuthError(`WordPress refused the request (401). Privacy mode on without WORDPRESS_AUTH?`);
+  }
   if (!res.ok) {
     throw new Error(`WordPress request failed: ${res.status} ${res.statusText} (${path})`);
   }
@@ -172,6 +187,28 @@ async function fetchAllFromWordPress(): Promise<BlogPost[]> {
   return posts;
 }
 
+/**
+ * WordPress posts, or the sample posts while WordPress has none published or
+ * still refuses access. Any other error fails the build, so an outage keeps
+ * the last good version of the site live instead of swapping in samples.
+ */
+async function fetchWithFallback(): Promise<BlogPost[]> {
+  try {
+    const posts = await fetchAllFromWordPress();
+    if (posts.length === 0) {
+      console.warn("[blog] WordPress has no published posts yet; showing the sample posts.");
+      return SAMPLE_POSTS;
+    }
+    return posts;
+  } catch (err) {
+    if (err instanceof WordPressAuthError) {
+      console.warn(`[blog] ${err.message} Showing the sample posts.`);
+      return SAMPLE_POSTS;
+    }
+    throw err;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Public API used by the pages                                        */
 /* ------------------------------------------------------------------ */
@@ -179,7 +216,7 @@ async function fetchAllFromWordPress(): Promise<BlogPost[]> {
 /** All published posts, newest first. */
 export function getAllPosts(): Promise<BlogPost[]> {
   if (!cache) {
-    cache = (WORDPRESS_CONNECTED ? fetchAllFromWordPress() : Promise.resolve(SAMPLE_POSTS)).then((posts) =>
+    cache = (WORDPRESS_CONNECTED ? fetchWithFallback() : Promise.resolve(SAMPLE_POSTS)).then((posts) =>
       [...posts].sort((a, b) => b.date.localeCompare(a.date)),
     );
   }
