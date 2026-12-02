@@ -45,7 +45,7 @@ jobs:
         env:
           # Endereço da REST API do WordPress na Flywheel. Pode ser trocado pela
           # variável WORDPRESS_API_URL em Settings > Secrets and variables > Actions.
-          WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://thermopairhvac.flywheelsites.com/wp-json' }}
+          WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://thermopairhvac.flywheelsites.com/?rest_route=' }}
           # Só é preciso enquanto o "privacy mode" da Flywheel estiver ligado:
           # crie o secret WORDPRESS_AUTH com "usuário:senha" do privacy mode.
           # Sem acesso ou sem posts publicados, o blog mostra os posts de exemplo.

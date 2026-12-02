@@ -8,6 +8,7 @@
  *
  * Configuration: set WORDPRESS_API_URL to the WordPress REST root, e.g.
  *   WORDPRESS_API_URL=https://example.flywheelsites.com/wp-json
+ *   (or https://example.flywheelsites.com/?rest_route= without pretty permalinks)
  * Until it is set, the blog renders the sample posts in `blog-samples.ts` so
  * the pages can be designed and reviewed before the WordPress site exists.
  *
@@ -107,10 +108,26 @@ const AUTH = process.env.WORDPRESS_AUTH?.trim();
 
 class WordPressAuthError extends Error {}
 
+/**
+ * Sites without "pretty" permalinks don't answer on /wp-json, only on
+ * /?rest_route=. When WORDPRESS_API_URL ends in "?rest_route=", the route goes
+ * after it and the query string joins with "&" instead of "?".
+ */
+function wpUrl(path: string) {
+  if (API_URL?.includes("rest_route=")) {
+    const [route, query] = path.split("?");
+    return `${API_URL}${route}${query ? `&${query}` : ""}`;
+  }
+  return `${API_URL}${path}`;
+}
+
+/** WordPress's default "Hello world!" post, never shown on the site. */
+const IGNORED_SLUGS = new Set(["hello-world"]);
+
 async function wpFetch<T>(path: string): Promise<{ data: T; totalPages: number }> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (AUTH) headers.Authorization = `Basic ${Buffer.from(AUTH).toString("base64")}`;
-  const res = await fetch(`${API_URL}${path}`, { headers });
+  const res = await fetch(wpUrl(path), { headers });
   if (res.status === 401) {
     throw new WordPressAuthError(`WordPress refused the request (401). Privacy mode on without WORDPRESS_AUTH?`);
   }
@@ -180,7 +197,7 @@ async function fetchAllFromWordPress(): Promise<BlogPost[]> {
     const { data, totalPages: tp } = await wpFetch<WpPost[]>(
       `/wp/v2/posts?status=publish&per_page=100&page=${page}&_embed=author,wp:featuredmedia,wp:term&_fields=${fields}`,
     );
-    posts.push(...data.map(toBlogPost));
+    posts.push(...data.filter((p) => !IGNORED_SLUGS.has(p.slug)).map(toBlogPost));
     totalPages = tp;
     page += 1;
   } while (page <= totalPages);
