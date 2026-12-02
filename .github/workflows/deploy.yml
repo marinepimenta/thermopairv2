@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild once a day so new WordPress posts show up without a code push.
+  schedule:
+    - cron: "0 10 * * *"
 
 # Permissões necessárias para publicar no GitHub Pages via Actions.
 permissions:
@@ -39,6 +42,11 @@ jobs:
       # Actions) e aplica o basePath /thermopairv2.
       - name: Build (static export)
         run: npm run build
+        env:
+          # Endereço da REST API do WordPress (ex.: https://SITE.flywheelsites.com/wp-json).
+          # Configure em Settings > Secrets and variables > Actions > Variables.
+          # Sem ele, o blog mostra os posts de exemplo.
+          WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

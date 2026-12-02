@@ -21,6 +21,7 @@ const COMPANY = [
   { label: "Reviews", href: "/#reviews" },
   { label: "Service area", href: "/service-area/" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Blog", href: "/blog/" },
   { label: "Join our team", href: "/join-our-team/" },
 ];
 

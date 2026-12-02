@@ -53,3 +53,6 @@ skills-lock.json
 # Original job photos from the client (WhatsApp originals).
 # The optimised, web-sized copies live in public/thermopair/work/.
 /images/
+
+# exemplo de variáveis (sem segredos)
+!.env.example

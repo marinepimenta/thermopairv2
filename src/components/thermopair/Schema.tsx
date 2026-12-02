@@ -146,3 +146,36 @@ export function breadcrumbSchema(items: { name: string; path?: string }[]) {
     })),
   };
 }
+
+/** BlogPosting for an article page; the business is the publisher. */
+export function blogPostingSchema({
+  title,
+  description,
+  path,
+  datePublished,
+  dateModified,
+  image,
+  author,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  image?: string;
+  author?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    datePublished,
+    dateModified,
+    ...(image ? { image } : {}),
+    author: author ? { "@type": "Person", name: author } : { "@id": BUSINESS_ID },
+    publisher: { "@id": BUSINESS_ID },
+  };
+}

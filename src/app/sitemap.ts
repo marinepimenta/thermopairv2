@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { TOWNS, areaHref } from "@/lib/areas";
 import { SERVICES, serviceHref } from "@/lib/services";
+import { BLOG_CATEGORIES, blogHref, categoryHref, getAllPosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/site";
 
 /**
@@ -23,8 +24,10 @@ const PRIORITY_SERVICES = new Set([
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
+  // Placeholder posts stay out of the sitemap.
+  const posts = (await getAllPosts()).filter((p) => !p.sample);
 
   return [
     {
@@ -56,6 +59,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    {
+      url: absoluteUrl("/blog/"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...BLOG_CATEGORIES.map((c) => ({
+      url: absoluteUrl(categoryHref(c.slug)),
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.4,
+    })),
+    ...posts.map((p) => ({
+      url: absoluteUrl(blogHref(p.slug)),
+      lastModified: new Date(p.modified),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     {
       url: absoluteUrl("/join-our-team/"),

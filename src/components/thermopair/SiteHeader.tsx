@@ -19,6 +19,7 @@ const NAV = [
   { label: "How we work", href: "/#how-we-work" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Service area", href: "/service-area/" },
+  { label: "Blog", href: "/blog/" },
   { label: "FAQ", href: "/#faq" },
 ];
 
