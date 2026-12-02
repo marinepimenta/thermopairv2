@@ -71,13 +71,13 @@ export default function SiteHeader() {
             />
           </Link>
 
-          <nav aria-label="Main" className="ml-auto hidden lg:block">
+          <nav aria-label="Main" className="ml-auto hidden xl:block">
             <ul className="flex items-center gap-1">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="px-3 py-2 font-body text-[15px] font-medium text-steel-700 underline-offset-8 transition-colors duration-200 hover:text-ink hover:underline"
+                    className="whitespace-nowrap px-2.5 py-2 font-body text-[15px] font-medium text-steel-700 underline-offset-8 transition-colors duration-200 hover:text-ink hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -86,14 +86,14 @@ export default function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 lg:ml-4">
+          <div className="ml-auto flex items-center gap-2 xl:ml-3">
             <a
               href={PHONE_HREF}
-              className="hidden min-h-11 items-center px-3 font-body text-[16px] font-semibold text-ink underline-offset-4 hover:underline sm:inline-flex"
+              className="hidden min-h-11 items-center whitespace-nowrap px-3 font-body text-[16px] font-semibold text-ink underline-offset-4 hover:underline sm:inline-flex"
             >
               <span className="tp-num">{PHONE_DISPLAY}</span>
             </a>
-            <a href="#request-service" className={cn(btnPrimary, "hidden min-h-11 px-5 text-[15px] md:inline-flex")}>
+            <a href="#request-service" className={cn(btnPrimary, "hidden min-h-11 whitespace-nowrap px-5 text-[15px] md:inline-flex")}>
               Request service
             </a>
             <a
@@ -110,7 +110,7 @@ export default function SiteHeader() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-steel-300 text-ink lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-steel-300 text-ink xl:hidden"
             >
               {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
             </button>
@@ -120,7 +120,7 @@ export default function SiteHeader() {
         <div
           id="mobile-menu"
           hidden={!open}
-          className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-steel-200 bg-white lg:hidden"
+          className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-steel-200 bg-white xl:hidden"
         >
           <nav aria-label="Mobile" className={cn(container, "py-3")}>
             <ul>
