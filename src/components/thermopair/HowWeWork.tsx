@@ -13,8 +13,8 @@ const STEPS = [
     text: "A technician tests the system to find what’s actually wrong — not just the symptom.",
   },
   {
-    title: "You approve the price",
-    text: "We explain the fix in plain language and quote it before any work starts.",
+    title: "You approve the plan",
+    text: "We explain the fix in plain language with a clear estimate. If we find a hidden problem, we check with you before any extra repair.",
   },
   {
     title: "We fix it and verify",
@@ -38,7 +38,7 @@ export default function HowWeWork() {
           <SectionHeading
             id="process-title"
             eyebrow="How we work"
-            title="A clear process, with no surprises"
+            title="A clear process, explained at every step"
             lead="Whether it’s your living room or your kitchen line, every visit follows the same four steps."
           />
           <ol className="mt-12 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">

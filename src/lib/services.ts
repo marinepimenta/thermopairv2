@@ -81,7 +81,7 @@ export const DEFAULT_PROCESS: Step[] = [
   },
   {
     title: "We assess and quote",
-    text: "We look at the space and the equipment, explain your options in plain language and give you the price before any work starts.",
+    text: "We look at the space and the equipment, explain your options in plain language and give you a clear estimate.",
   },
   {
     title: "We schedule the work",
@@ -108,7 +108,7 @@ export const SERVICES: Service[] = [
       "Complete home heating and cooling system installation and replacement in Worcester County and Central Massachusetts by Thermopair HVAC-R.",
     intro: [
       "A new system should keep your home comfortable for years, not just survive the first winter. We install complete heating and cooling systems for homes — replacements, additions and upgrades — sized to the space instead of guessed from the old unit.",
-      "Every installation starts with a look at your home and ends with a test of the finished system. You get a clear price up front, and we explain what we’re doing at each step.",
+      "Every installation starts with a look at your home and ends with a test of the finished system. You get a clear estimate, and we explain what we’re doing at each step.",
     ],
     included: [
       "Central air conditioning systems",
@@ -130,8 +130,8 @@ export const SERVICES: Service[] = [
         text: "We treat your home with respect — protecting floors and finishes and cleaning up when we’re done.",
       },
       {
-        title: "Price before work starts",
-        text: "You review and approve the quote first, so there are no surprises when the work is finished.",
+        title: "Clear estimate",
+        text: "You review the estimate first, and if we find a hidden problem, you approve any extra work before we do it.",
       },
     ],
     signsHeading: "Signs it may be time for a new system",
@@ -198,7 +198,7 @@ export const SERVICES: Service[] = [
         text: "We find the real cause of a problem before recommending a repair, so you only pay for what’s needed.",
       },
       {
-        title: "One team for everything",
+        title: "One company for everything",
         text: "HVAC and commercial refrigeration from the same company — useful for restaurants and food-service businesses.",
       },
     ],
@@ -769,7 +769,7 @@ export const SERVICES: Service[] = [
       "24/7 emergency HVAC service for no heat, no cooling and system failures for homes and businesses in Worcester County and Central Massachusetts.",
     intro: [
       "Heating and cooling failures don’t wait for business hours. If your system stops working, call us. We’ll talk through what’s happening and get a technician out as quickly as we can.",
-      "Our goal is to find the cause, restore comfort and explain what we found — and what it will cost — before we do the repair.",
+      "Our goal is to find the cause, restore comfort and explain what we found, with a clear estimate, before we do the repair. If the repair uncovers another problem, we check with you before going further.",
     ],
     included: [
       "No heat",
@@ -779,7 +779,7 @@ export const SERVICES: Service[] = [
       "System failures at homes and businesses",
       "Rooftop unit failures",
       "On-site diagnosis",
-      "Repair with the price explained first",
+      "Repair with a clear estimate first",
     ],
     process: [
       {
@@ -792,7 +792,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: "We diagnose on site",
-        text: "A technician finds the cause and explains your options and the cost before starting.",
+        text: "A technician finds the cause and explains your options and gives you an estimate before starting.",
       },
       {
         title: "We fix it and verify",
@@ -809,8 +809,8 @@ export const SERVICES: Service[] = [
         text: "We find the actual cause so the repair solves the problem.",
       },
       {
-        title: "Clear price before work",
-        text: "Even in an emergency, you approve the work before we start.",
+        title: "You stay in control",
+        text: "Even in an emergency, you approve the work before we start, and any extra repair too.",
       },
     ],
     signsHeading: "Call us right away if",

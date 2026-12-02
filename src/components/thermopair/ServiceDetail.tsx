@@ -33,7 +33,7 @@ export function ClosingCta({ title = "Ready to get started?" }: { title?: string
             {title}
           </h2>
           <p className="mt-3 font-body text-[17px] leading-[1.6] text-steel-300">
-            Tell us what’s going on. We diagnose first and give you the price before any work starts. Emergency? Call us
+            Tell us what’s going on. We diagnose first, give you a clear estimate and check with you before any extra repair. Emergency? Call us
             any time.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
     { label: "Who it’s for", value: service.audience },
     { label: "Where", value: "Worcester County and nearby towns" },
     { label: "Emergencies", value: "Call 24/7" },
-    { label: "Pricing", value: "You approve the price before work starts" },
+    { label: "Pricing", value: "Clear estimate; you approve any extra repair" },
   ];
 
   const hasImage = Boolean(imgSrc && service.image);
@@ -186,7 +186,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {/* Process */}
       <section aria-labelledby="process-title" className="bg-white py-14 md:py-20">
         <div className={container}>
-          <SectionHeading id="process-title" eyebrow="How it works" title="A clear process, with no surprises" />
+          <SectionHeading id="process-title" eyebrow="How it works" title="A clear process, explained at every step" />
           <ol className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step.title} className="border-t-2 border-ink pt-5">

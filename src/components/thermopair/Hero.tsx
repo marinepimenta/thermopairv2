@@ -3,7 +3,7 @@ import { ArrowUpRight, Phone } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { GOOGLE_REVIEWS_URL, GoogleGlyph, Stars } from "./SocialProof";
-import { IMG, PHONE_DISPLAY, PHONE_HREF, btnLight, btnOnDark, container, padEnd, padStart } from "./ui";
+import { OWNER_IMG, PHONE_DISPLAY, PHONE_HREF, btnLight, btnOnDark, container, padEnd, padStart } from "./ui";
 
 /**
  * Hero: brand gradient (purple and orange glow over Brand Black) beside a
@@ -14,7 +14,7 @@ import { IMG, PHONE_DISPLAY, PHONE_HREF, btnLight, btnOnDark, container, padEnd,
  */
 const TRUST: { title: string; text: string; href?: string }[] = [
   { title: "24/7 emergency service", text: "Heating, cooling and refrigeration failures don’t wait." },
-  { title: "Price before work starts", text: "You approve the quote before we begin." },
+  { title: "Clear estimates", text: "You approve any extra repair before we do it." },
   { title: "Locally owned", text: "Based in Dracut, Massachusetts." },
   { title: "Commercial refrigeration", text: "Walk-ins, reach-ins and draft beer systems.", href: "#refrigeration" },
 ];
@@ -37,8 +37,8 @@ export default function Hero() {
             Thermopair diagnoses, repairs and maintains HVAC and refrigeration
             systems across Central Massachusetts — from a furnace that quits overnight to
             a walk-in cooler that stops holding temperature. We find the real
-            cause, explain it in plain language and tell you the price before we
-            start.
+            cause, explain it in plain language and give you a clear estimate
+            before we start.
           </p>
 
           {/* Emergencies first: the call is the primary action, labeled. */}
@@ -71,13 +71,13 @@ export default function Hero() {
 
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[560px]">
           <Image
-            src={`${IMG}/hvac/technician-diagnostics.jpg`}
-            alt="Thermopair technician testing an HVAC control panel with a multimeter"
+            src={`${OWNER_IMG}/wanderson-rooftop-1.jpg`}
+            alt="Wanderson, Thermopair’s owner, working on commercial rooftop equipment"
             fill
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+            className="object-cover object-[60%_50%]"
           />
         </div>
       </div>

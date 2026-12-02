@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const PHONE_DISPLAY = "(774) 498-0528";
 export const PHONE_HREF = "tel:+17744980528";
-export const EMAIL = "hello@thermopair.com";
+export const EMAIL = "thermopair@gmail.com";
 
 /**
  * Google Maps. `MAP_URL` is the share link from the Thermopair profile.
@@ -27,6 +27,8 @@ export const MAP_EMBED =
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const IMG = `${BASE}/sites/blivecleaning-com-9414df84/root-8a5edab2/images`;
+/** Real photos of Wanderson, the owner, at work (the other company's name on his hoodie removed). */
+export const OWNER_IMG = `${BASE}/thermopair/owner`;
 export const LOGO_SRC = `${IMG}/logo-thermopair-horizontal-gradient.svg`;
 
 export const container = "mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8";

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { IMG, PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnLight, btnOnDark, padEnd } from "./ui";
+import { OWNER_IMG, PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnLight, btnOnDark, padEnd } from "./ui";
 
 /**
  * Commercial refrigeration — the differentiator. Full-bleed photo beside a
@@ -23,8 +23,8 @@ export default function Refrigeration() {
     <section id="refrigeration" aria-labelledby="refrigeration-title" className="tp-dark grid bg-steel-900 text-white lg:grid-cols-2">
       <div className="relative order-2 aspect-[4/3] lg:order-1 lg:aspect-auto lg:min-h-[600px]">
         <Image
-          src={`${IMG}/hvac/technician-plant.jpg`}
-          alt="Thermopair technician inspecting commercial rooftop refrigeration and HVAC equipment"
+          src={`${OWNER_IMG}/rooftop-sunset.jpg`}
+          alt="Commercial rooftop units at sunset, with a ladder set against a condensing unit"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"

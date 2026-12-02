@@ -43,8 +43,8 @@ export default function ServicesPage() {
             Full-service HVAC and refrigeration for homes and businesses
           </h1>
           <p className="mt-5 max-w-[60ch] font-body text-[18px] leading-[1.65] text-steel-100">
-            From a new heat pump to an emergency cooler repair, one team handles installation, service and maintenance —
-            and explains the price before any work starts.
+            From a new heat pump to an emergency cooler repair, one local company handles installation, service and maintenance —
+            and gives you a clear estimate before the work starts.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={PHONE_HREF} className={btnLight}>

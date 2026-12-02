@@ -13,14 +13,14 @@ Homeowners and business owners (restaurants, bars, food service, commercial spac
 Marketing and lead-generation site for Thermopair HVAC-R, a local HVAC and commercial refrigeration company based in Dracut, Massachusetts. It exists so visitors can understand the services, trust the company and either call or send a service request. Success is a phone call or a submitted request form.
 
 ## Positioning
-Four things together that a generic HVAC competitor could not truthfully claim: commercial refrigeration expertise (walk-in coolers, freezers, reach-ins, draft beer systems) alongside residential and commercial HVAC; 24/7 emergency service; a diagnosis first and a price the customer approves before any work starts; and a locally owned company where the founder, Wanderson, is personally accountable (he started Thermopair after a broken heating system and a service company that never called back).
+Four things together that a generic HVAC competitor could not truthfully claim: commercial refrigeration expertise (walk-in coolers, freezers, reach-ins, draft beer systems) alongside residential and commercial HVAC; 24/7 emergency service; a diagnosis first, a clear estimate, and the customer's approval before any extra repair a hidden problem calls for; and a locally owned company where the founder, Wanderson, is personally accountable (he started Thermopair after a broken heating system and a service company that never called back).
 
 ## Operating Context
 - Static Next.js export hosted on GitHub Pages under basePath `/thermopairv2`.
 - This repository is a UI/UX redesign lab. The final site is expected later; content and form are not yet wired to production.
 - The request form has no backend; submission is client-side only and must be connected to a real endpoint before launch.
 - The visual reference the client likes is Blive House Cleaning (solid brand-color sections, large real photography, simple service-business presentation). It is a reference for principles only; Thermopair keeps its own identity.
-- Phone (774) 498-0528, hello@thermopair.com, office Mon–Fri 8 AM–5 PM, emergency service 24/7.
+- Phone (774) 498-0528, thermopair@gmail.com, office Mon–Fri 8 AM–5 PM, emergency service 24/7.
 - Service area towns: Worcester, Shrewsbury, Marlborough, Leominster, Fitchburg, Lancaster, Westminster, Gardner, Lunenburg, and Worcester County generally.
 
 ## Capabilities and Constraints

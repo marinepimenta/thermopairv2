@@ -133,10 +133,10 @@ export default function SiteFooter() {
             <p>
               <span className="font-semibold text-thermo-mist/80">Email:</span>{" "}
               <a
-                href="mailto:hello@thermopair.com"
+                href="mailto:thermopair@gmail.com"
                 className="link-underline transition-colors hover:text-thermo-orange"
               >
-                hello@thermopair.com
+                thermopair@gmail.com
               </a>
             </p>
             <p>

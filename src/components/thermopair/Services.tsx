@@ -27,7 +27,7 @@ export default function Services() {
               id="services-title"
               eyebrow="Services"
               title={<>Complete <span className="whitespace-nowrap">HVAC-R</span> service, from diagnosis to done</>}
-              lead="One team for the systems that keep your home comfortable and your business running. Every job starts with a proper diagnosis, so the fix is the right one."
+              lead="One local company for the systems that keep your home comfortable and your business running. Every job starts with a proper diagnosis, so the fix is the right one."
             />
             <Link href="/services/" className={`${textLink} mt-6 inline-block text-purple-deep`}>
               View all {SERVICES.length} services

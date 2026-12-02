@@ -34,7 +34,7 @@ export function areaFaqs(town: Town): Faq[] {
   return [
     {
       q: `Do you charge extra to come out to ${town.name}?`,
-      a: `${town.name} is inside our regular service area, so there is no out-of-area surcharge. We give you the price before any work starts, and you approve it first.`,
+      a: `${town.name} is inside our regular service area, so there is no out-of-area surcharge. You get a clear estimate, and if we find a hidden problem, we check with you before any extra repair.`,
     },
     {
       q: `Can you handle an emergency in ${town.name} at night or on a weekend?`,
@@ -56,7 +56,7 @@ export default function AreaDetail({ town }: { town: Town }) {
     { label: "County", value: town.county },
     { label: "Who we serve", value: "Homes and businesses" },
     { label: "Emergencies", value: "Call 24/7" },
-    { label: "Pricing", value: "You approve the price before work starts" },
+    { label: "Pricing", value: "Clear estimate; you approve any extra repair" },
   ];
 
   const faqs = areaFaqs(town);

@@ -75,7 +75,7 @@ export default function RecentWork() {
           id="work-title"
           eyebrow="Recent work"
           title="Real jobs, real equipment"
-          lead="A look at commercial HVAC and refrigeration work by the Thermopair team."
+          lead="A look at commercial HVAC and refrigeration work by Thermopair."
         />
         {/* 10 tiles: 5 rows of 2 on phones, 2 rows of 5 from lg — no stranded
             last row at either end. Square crop suits the square originals. */}

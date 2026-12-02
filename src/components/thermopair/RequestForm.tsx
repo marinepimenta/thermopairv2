@@ -140,7 +140,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
             surface="dark"
             eyebrow="Request service"
             title="Tell us what’s going on"
-            lead="Send a few details and we’ll contact you to confirm a time. Diagnosis first, price before work starts."
+            lead="Send a few details and we’ll contact you to confirm a time. Diagnosis first, then a clear estimate."
           />
 
           <div className="tp-dark mt-8 border border-white/15 bg-ink/70 p-6 text-white">

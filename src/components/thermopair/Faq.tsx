@@ -35,7 +35,7 @@ export const FAQS = [
   },
   {
     q: "How much will it cost?",
-    a: "It depends on the equipment, the problem and the work involved, so we don’t guess over the phone. We diagnose first, explain your options and give you the price before any work starts.",
+    a: "It depends on the equipment, the problem and the work involved, so we don’t guess over the phone. We diagnose first, explain your options and give you a clear estimate. Some problems stay hidden until a system is opened up or running again, so if we find more, we explain it and you approve any extra repair before we do it.",
   },
   {
     q: "Can you help make my system more efficient?",

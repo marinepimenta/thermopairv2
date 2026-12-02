@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import { IMG, SectionHeading, padStart } from "./ui";
+import { OWNER_IMG, SectionHeading, padStart } from "./ui";
 
 const VALUES = [
   { title: "We answer and call back", text: "Responsiveness is the reason we exist." },
@@ -18,7 +18,7 @@ export default function About() {
           surface="dark"
           eyebrow="About Thermopair"
           title="Locally owned. Personally accountable."
-          lead="Our founder, Wanderson, started Thermopair after dealing with a broken heating system — and a service company that never called back. So we built the opposite: a team that answers promptly, explains your options clearly and treats every home and business with care."
+          lead="Wanderson started Thermopair after dealing with a broken heating system — and a service company that never called back. So he built the opposite. Thermopair is owner-operated: the technician who works on your system is the owner. He answers promptly, explains your options clearly and treats every home and business with care."
         />
         <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
           {VALUES.map(({ title, text }) => (
@@ -28,14 +28,22 @@ export default function About() {
             </li>
           ))}
         </ul>
+        <div id="experience" className="mt-10 border-l-2 border-heat pl-5">
+          <h3 className="font-heading text-[18px] font-bold text-white">Experience</h3>
+          <blockquote className="mt-2 font-body text-[16px] leading-[1.6] text-steel-100">
+            “I worked on the first installation of a Daikin ZEAS CO₂ (R744) refrigeration unit in the United States,
+            for the cold rooms of a new Bazaar Supermarkets store in Lynn, Massachusetts.”
+          </blockquote>
+          <p className="mt-2 font-body text-[14px] text-steel-300">Wanderson, owner</p>
+        </div>
       </div>
       <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[520px]">
         <Image
-          src={`${IMG}/hvac/service-van.jpg`}
-          alt="Thermopair service van"
+          src={`${OWNER_IMG}/wanderson-rooftop-2.jpg`}
+          alt="Wanderson, Thermopair’s owner, at work on a commercial rooftop"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
+          className="object-cover object-[40%_50%]"
         />
       </div>
     </section>

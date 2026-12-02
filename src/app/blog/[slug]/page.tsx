@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Need help with this?
               </h2>
               <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">
-                We diagnose first and give you the price before any work starts. Emergency service 24/7.
+                We diagnose first, give you a clear estimate and check with you before any extra repair. Emergency service 24/7.
               </p>
               <div className="mt-5 flex flex-col gap-3">
                 <a href={PHONE_HREF} className={btnPrimary}>
