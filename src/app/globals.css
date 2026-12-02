@@ -125,6 +125,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Nada deve criar rolagem lateral na página inteira (trilhos com
+       overflow próprio continuam rolando). "clip" não quebra o header sticky. */
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
