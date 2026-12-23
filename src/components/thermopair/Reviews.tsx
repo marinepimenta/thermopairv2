@@ -209,14 +209,17 @@ export default function Reviews() {
             </a>
           </div>
 
-          {/* Scroller is focusable so the arrows aren't the only way through. */}
+          {/* Scroller is focusable so the arrows aren't the only way through.
+              "relative" keeps the cards' screen-reader-only text (absolutely
+              positioned) inside the scroller; without it that text escapes to
+              the page and lets iPhones drag the whole page sideways. */}
           <ul
             ref={track}
             onScroll={sync}
             tabIndex={0}
             role="region"
             aria-label="Customer reviews from Google, scrollable"
-            className="scrollbar-hide -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
+            className="scrollbar-hide relative -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
           >
             {REVIEWS.map((r) => (
               <ReviewCard key={r.author} {...r} />
