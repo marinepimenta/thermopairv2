@@ -55,9 +55,10 @@ function looksLikeText(s) {
 
 const all = new Map(); // text -> Set(files)
 const client = new Set();
-const add = (s, file, isClient) => {
-  s = s.trim() === s ? s : s; // keep as written
-  if (!looksLikeText(s)) return;
+const add = (s, file, isClient, force = false) => {
+  // A literal passed to t() is always a key; elsewhere, guess from its shape.
+  if (!force && !looksLikeText(s)) return;
+  if (!/[A-Za-z\u00C0-\uFFFF]/.test(s)) return;
   if (!all.has(s)) all.set(s, new Set());
   all.get(s).add(path.relative(root, file));
   if (isClient) client.add(s);
@@ -81,7 +82,7 @@ for (const file of files) {
       if (ts.isCallExpression(parent) && parent.arguments[0] === node) {
         const callee = parent.expression.getText(sf);
         if (/^(t|tRich|tx)$/.test(callee) || /\.(t|tRich)$/.test(callee)) {
-          add(text, file, isClient);
+          add(text, file, isClient, true);
           return;
         }
       }

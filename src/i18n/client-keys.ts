@@ -2,6 +2,7 @@
 // components translate with useI18n(). Do not edit by hand.
 export const CLIENT_KEYS: string[] = [
   "(opens in a new tab)",
+  "(optional)",
   "24/7 emergency service",
   "24/7 emergency service · Based in Dracut, MA",
   "2–5 years",
