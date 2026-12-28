@@ -22,7 +22,7 @@ export function LangProvider({ lang, strings, children }: Ctx & { children: Reac
 export function useI18n() {
   const { lang, strings } = useContext(LangContext);
   return useMemo(() => {
-    const tx = (english: string) => strings[english] ?? english;
+    const tx = (english: string) => strings[english] ?? english.split("||")[0];
     return {
       lang,
       t: (english: string, vars?: Record<string, string | number>) => format(tx(english), vars),

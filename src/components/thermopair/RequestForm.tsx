@@ -50,7 +50,7 @@ export const FORM_SERVICES = [
 
 // value is what Thermopair receives (always English); label is shown translated.
 const PROPERTY = [
-  { value: "Home", label: "Home" },
+  { value: "Home", label: "Home||property" },
   { value: "Business", label: "Business" },
 ];
 const URGENCY = [
