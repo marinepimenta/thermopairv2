@@ -52,17 +52,17 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ s
         data={breadcrumbSchema([
           { name: t("Home"), path: lp("/") },
           { name: t("Blog"), path: lp("/blog/") },
-          { name: cat.name, path: lp(categoryHref(slug)) },
+          { name: t(cat.name), path: lp(categoryHref(slug)) },
         ])}
       />
       <BlogHero
-        crumbs={[{ label: t("Home"), href: "/" }, { label: t("Blog"), href: "/blog/" }, { label: cat.name }]}
+        crumbs={[{ label: t("Home"), href: "/" }, { label: t("Blog"), href: "/blog/" }, { label: t(cat.name) }]}
         eyebrow={t("Thermopair blog")}
-        title={cat.name}
+        title={t(cat.name)}
         lead={cat.description}
       />
       <CategoryNav current={slug} />
-      <section aria-label={t("{category} posts", { category: cat.name })} className="bg-white py-12 md:py-16">
+      <section aria-label={t("{category} posts", { category: t(cat.name) })} className="bg-white py-12 md:py-16">
         <div className={container}>
           <PostList posts={posts} />
         </div>

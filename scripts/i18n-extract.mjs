@@ -66,7 +66,7 @@ const add = (s, file, isClient) => {
 for (const file of files) {
   const code = fs.readFileSync(file, "utf8");
   // Blog posts (samples included) stay in English, like the WordPress posts.
-  if (["utils.ts", "site.ts", "blog-samples.ts"].includes(path.basename(file))) continue;
+  if (["utils.ts", "blog-samples.ts"].includes(path.basename(file))) continue;
   const isClient = /^\s*["']use client["']/.test(code);
   const isLib = file.includes(`${path.sep}lib${path.sep}`);
   const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
@@ -93,9 +93,16 @@ for (const file of files) {
         if (/^[A-Z]/.test(tag) && ["title", "eyebrow", "lead", "label", "legend", "help", "cta"].includes(name)) add(text, file, isClient);
         return;
       }
+      // Default prop values: ClosingCta({ title = "Ready to get started?" }).
+      if ((ts.isBindingElement(parent) || ts.isParameter(parent)) && parent.initializer === node) {
+        add(text, file, isClient);
+        return;
+      }
       if (ts.isPropertyAssignment(parent)) {
         const key = parent.name.getText(sf).replace(/["']/g, "");
-        if (NON_TEXT_KEYS.has(key)) return;
+        // Blog category names are display text; town names stay English.
+        const textName = key === "name" && path.basename(file) === "blog.ts";
+        if (NON_TEXT_KEYS.has(key) && !textName) return;
         if (parent.initializer !== node) return;
         if (isLib || d === 0 || isClient) add(text, file, isClient);
         return;

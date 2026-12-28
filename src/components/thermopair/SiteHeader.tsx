@@ -22,7 +22,7 @@ const NAV = [
   { label: "Reviews", href: "/#reviews" },
   { label: "Service area", href: "/service-area/" },
   { label: "Blog", href: "/blog/" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ||nav", href: "/#faq" },
 ];
 
 export default function SiteHeader() {
