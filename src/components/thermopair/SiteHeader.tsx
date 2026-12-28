@@ -20,7 +20,7 @@ const NAV = [
   { label: "Refrigeration", href: "/services/commercial-refrigeration/" },
   { label: "How we work", href: "/#how-we-work" },
   { label: "Reviews", href: "/#reviews" },
-  { label: "Service area", href: "/service-area/" },
+  { label: "Service area||nav", href: "/service-area/" },
   { label: "Blog", href: "/blog/" },
   { label: "FAQ||nav", href: "/#faq" },
 ];
@@ -107,7 +107,7 @@ export default function SiteHeader() {
               <span className="tp-num">{PHONE_DISPLAY}</span>
             </a>
             <a href="#request-service" className={cn(btnPrimary, "hidden min-h-11 whitespace-nowrap px-5 text-[15px] md:inline-flex xl:px-4 2xl:px-5")}>
-              {t("Request service")}
+              {t("Request service||header")}
             </a>
             <a
               href={PHONE_HREF}
