@@ -38,7 +38,7 @@ export function lp(path: string): string {
 }
 
 /** Fields that are identifiers, file names or URLs, never shown as text. */
-const SKIP = new Set(["slug", "href", "icon", "category", "folder", "file", "related", "src", "id", "value", "url", "audienceKey"]);
+const SKIP = new Set(["slug", "href", "icon", "category", "folder", "file", "related", "src", "id", "url"]);
 
 /** Deep-translate the text fields of a data object (a service, a town …). */
 export function tr<T>(value: T, key?: string): T {
