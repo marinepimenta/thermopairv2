@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { LOGO_SRC, PHONE_DISPLAY, PHONE_HREF, btnPrimary, container } from "./ui";
 
 /**
@@ -24,6 +26,7 @@ const NAV = [
 ];
 
 export default function SiteHeader() {
+  const { t, lp } = useI18n();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -42,7 +45,14 @@ export default function SiteHeader() {
 
   return (
     <>
-      {/* Utility bar: urgency + location, desktop/tablet only. */}
+      {/* Phones: the language tabs get their own slim bar above the header. */}
+      <div className="tp-dark bg-steel-950 md:hidden">
+        <div className={cn(container, "flex h-10 items-center justify-center")}>
+          <LanguageSwitcher />
+        </div>
+      </div>
+
+      {/* Utility bar: urgency + location + language tabs, desktop/tablet only. */}
       <div className="tp-dark hidden bg-steel-950 text-steel-300 md:block">
         <div
           className={cn(
@@ -51,16 +61,19 @@ export default function SiteHeader() {
           )}
         >
           <p className="flex items-center gap-6">
-            <span className="font-semibold text-white">24/7 emergency service</span>
-            <span>Based in Dracut, Massachusetts</span>
+            <span className="font-semibold text-white">{t("24/7 emergency service")}</span>
+            <span className="hidden lg:inline">{t("Based in Dracut, Massachusetts")}</span>
           </p>
-          <p className="tp-num">Office: Mon–Fri, 8 AM – 5 PM</p>
+          <div className="flex items-center gap-5">
+            <p className="tp-num hidden lg:block">{t("Office: Mon–Fri, 8 AM – 5 PM")}</p>
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
 
       <header className="sticky top-0 z-50 border-b border-steel-200 bg-white">
         <div className={cn(container, "flex h-[68px] items-center gap-4 md:h-[76px]")}>
-          <Link href="/" className="flex shrink-0 items-center" aria-label="Thermopair HVAC-R, home">
+          <Link href={lp("/")} className="flex shrink-0 items-center" aria-label={t("Thermopair HVAC-R, home")}>
             <Image
               src={LOGO_SRC}
               alt=""
@@ -71,15 +84,15 @@ export default function SiteHeader() {
             />
           </Link>
 
-          <nav aria-label="Main" className="ml-auto hidden xl:block">
+          <nav aria-label={t("Main")} className="ml-auto hidden xl:block">
             <ul className="flex items-center gap-1">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    href={lp(item.href)}
                     className="whitespace-nowrap px-2.5 py-2 font-body text-[15px] font-medium text-steel-700 underline-offset-8 transition-colors duration-200 hover:text-ink hover:underline"
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </li>
               ))}
@@ -94,11 +107,11 @@ export default function SiteHeader() {
               <span className="tp-num">{PHONE_DISPLAY}</span>
             </a>
             <a href="#request-service" className={cn(btnPrimary, "hidden min-h-11 whitespace-nowrap px-5 text-[15px] md:inline-flex")}>
-              Request service
+              {t("Request service")}
             </a>
             <a
               href={PHONE_HREF}
-              aria-label={`Call Thermopair at ${PHONE_DISPLAY}`}
+              aria-label={t("Call Thermopair at {phone}", { phone: PHONE_DISPLAY })}
               className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-steel-300 text-ink sm:hidden"
             >
               <Phone aria-hidden="true" className="h-5 w-5" />
@@ -108,7 +121,7 @@ export default function SiteHeader() {
               type="button"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t("Close menu") : t("Open menu")}
               onClick={() => setOpen((v) => !v)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-steel-300 text-ink xl:hidden"
             >
@@ -122,26 +135,26 @@ export default function SiteHeader() {
           hidden={!open}
           className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-steel-200 bg-white xl:hidden"
         >
-          <nav aria-label="Mobile" className={cn(container, "py-3")}>
+          <nav aria-label={t("Mobile")} className={cn(container, "py-3")}>
             <ul>
               {NAV.map((item) => (
                 <li key={item.href} className="border-b border-steel-200 last:border-b-0">
                   <Link
-                    href={item.href}
+                    href={lp(item.href)}
                     onClick={() => setOpen(false)}
                     className="flex min-h-12 items-center font-body text-[17px] font-medium text-ink"
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-3 grid gap-2 pb-2">
               <a href="#request-service" onClick={() => setOpen(false)} className={btnPrimary}>
-                Request service
+                {t("Request service")}
               </a>
               <p className="pt-2 text-center font-body text-[14px] text-steel-600">
-                24/7 emergency service · Based in Dracut, MA
+                {t("24/7 emergency service · Based in Dracut, MA")}
               </p>
             </div>
           </nav>
