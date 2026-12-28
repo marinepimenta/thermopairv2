@@ -65,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${workSans.variable} ${sofiaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

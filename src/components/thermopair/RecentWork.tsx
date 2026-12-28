@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { t } from "@/i18n/server";
+
 import { SectionHeading, container } from "./ui";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -73,9 +75,9 @@ export default function RecentWork() {
       <div className={container}>
         <SectionHeading
           id="work-title"
-          eyebrow="Recent work"
-          title="Real jobs, real equipment"
-          lead="A look at commercial HVAC and refrigeration work by Thermopair."
+          eyebrow={t("Recent work")}
+          title={t("Real jobs, real equipment")}
+          lead={t("A look at commercial HVAC and refrigeration work by Thermopair.")}
         />
         {/* 10 tiles: 5 rows of 2 on phones, 2 rows of 5 from lg — no stranded
             last row at either end. Square crop suits the square originals. */}
@@ -86,13 +88,13 @@ export default function RecentWork() {
                 <div className="relative aspect-square overflow-hidden bg-steel-100">
                   <Image
                     src={`${BASE}/thermopair/work/${w.src}`}
-                    alt={w.alt}
+                    alt={t(w.alt)}
                     fill
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-2 font-body text-[15px] leading-[1.4] text-steel-600">{w.caption}</figcaption>
+                <figcaption className="mt-2 font-body text-[15px] leading-[1.4] text-steel-600">{t(w.caption)}</figcaption>
               </figure>
             </li>
           ))}

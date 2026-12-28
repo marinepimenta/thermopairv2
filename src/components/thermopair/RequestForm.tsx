@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { CircleAlert, CircleCheck, Phone } from "lucide-react";
 
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { SERVICES as ALL_SERVICES } from "@/lib/services";
 import { PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnPrimary, container } from "./ui";
@@ -47,7 +48,11 @@ export const FORM_SERVICES = [
   "Something else",
 ];
 
-const PROPERTY = ["Home", "Business"];
+// value is what Thermopair receives (always English); label is shown translated.
+const PROPERTY = [
+  { value: "Home", label: "Home" },
+  { value: "Business", label: "Business" },
+];
 const URGENCY = [
   { value: "emergency", label: "Emergency — system is down now" },
   { value: "soon", label: "Within the next few days" },
@@ -56,19 +61,19 @@ const URGENCY = [
 
 type Field = keyof Values;
 
-function validate(v: Values): Partial<Record<Field, string>> {
+function validate(v: Values, t: (english: string) => string): Partial<Record<Field, string>> {
   const e: Partial<Record<Field, string>> = {};
-  if (!v.name.trim()) e.name = "Enter your name so we know who to ask for.";
+  if (!v.name.trim()) e.name = t("Enter your name so we know who to ask for.");
   const digits = v.phone.replace(/\D/g, "");
-  if (!digits) e.phone = "Enter a phone number so we can call you back.";
-  else if (digits.length < 10) e.phone = "Enter a 10-digit phone number, for example (774) 498-0528.";
+  if (!digits) e.phone = t("Enter a phone number so we can call you back.");
+  else if (digits.length < 10) e.phone = t("Enter a 10-digit phone number, for example (774) 498-0528.");
   if (v.email.trim() && !/^\S+@\S+\.\S+$/.test(v.email.trim()))
-    e.email = "Enter an email like name@example.com, or leave it blank.";
-  if (!v.location.trim()) e.location = "Enter your town or ZIP code so we can confirm we serve your area.";
-  if (!v.property) e.property = "Choose home or business.";
-  if (!v.service) e.service = "Choose the service that fits best — “Something else” is fine.";
-  if (!v.urgency) e.urgency = "Tell us how soon you need help.";
-  if (!v.consent) e.consent = "Check this box so we can text or email you about your request.";
+    e.email = t("Enter an email like name@example.com, or leave it blank.");
+  if (!v.location.trim()) e.location = t("Enter your town or ZIP code so we can confirm we serve your area.");
+  if (!v.property) e.property = t("Choose home or business.");
+  if (!v.service) e.service = t("Choose the service that fits best — “Something else” is fine.");
+  if (!v.urgency) e.urgency = t("Tell us how soon you need help.");
+  if (!v.consent) e.consent = t("Check this box so we can text or email you about your request.");
   return e;
 }
 
@@ -78,6 +83,7 @@ const inputBase =
   "block min-h-12 w-full rounded-[4px] border bg-white px-3.5 font-body text-[16px] text-ink placeholder:text-steel-400 transition-colors duration-200 focus:border-ink";
 
 export default function RequestForm({ defaultService }: { defaultService?: string }) {
+  const { t, tRich, lp } = useI18n();
   // Only one form per page, so stable ids keep the error-summary links simple.
   const id = (f: string) => `rf-${f}`;
 
@@ -88,7 +94,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
-  const errors = validate(values);
+  const errors = validate(values, t);
   const show = (f: Field) => (touched[f] || submitAttempted) && errors[f];
 
   function set<K extends Field>(key: K, value: Values[K]) {
@@ -138,24 +144,24 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
           <SectionHeading
             id="request-title"
             surface="dark"
-            eyebrow="Request service"
-            title="Tell us what’s going on"
-            lead="Send a few details and we’ll contact you to confirm a time. Diagnosis first, then a clear estimate."
+            eyebrow={t("Request service")}
+            title={t("Tell us what’s going on")}
+            lead={t("Send a few details and we’ll contact you to confirm a time. Diagnosis first, then a clear estimate.")}
           />
 
           <div className="tp-dark mt-8 border border-white/15 bg-ink/70 p-6 text-white">
-            <p className="font-heading text-[18px] font-semibold">System down right now?</p>
+            <p className="font-heading text-[18px] font-semibold">{t("System down right now?")}</p>
             <p className="mt-1 font-body text-[15px] leading-[1.55] text-steel-300">
-              Don’t wait for a reply — call our 24/7 line.
+              {t("Don’t wait for a reply — call our 24/7 line.")}
             </p>
             <a href={PHONE_HREF} className={cn(btnPrimary, "mt-4 w-full")}>
               <Phone aria-hidden="true" className="h-[18px] w-[18px]" />
-              Call <span className="tp-num">{PHONE_DISPLAY}</span>
+              {tRich("Call {phone}", { phone: <span className="tp-num">{PHONE_DISPLAY}</span> })}
             </a>
           </div>
 
           <p className="tp-num mt-6 font-body text-[15px] text-steel-300">
-            Office hours: Mon–Fri, 8 AM – 5 PM. Emergency service 24/7.
+            {t("Office hours: Mon–Fri, 8 AM – 5 PM. Emergency service 24/7.")}
           </p>
         </div>
 
@@ -164,12 +170,18 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
             <div role="status" className="py-8 text-center">
               <CircleCheck aria-hidden="true" className="mx-auto h-12 w-12 text-ok" />
               <h3 ref={successRef} tabIndex={-1} className="mt-4 font-heading text-[24px] font-semibold text-ink outline-none">
-                Request received
+                {t("Request received")}
               </h3>
               <p className="mx-auto mt-2 max-w-[44ch] font-body text-[16px] leading-[1.6] text-steel-600">
-                Thanks, {values.name.split(" ")[0]}. We’ll call you at <span className="tp-num">{values.phone}</span> to confirm the details.
-                If it’s an emergency, call us now at{" "}
-                <a href={PHONE_HREF} className="tp-num font-semibold text-ink underline underline-offset-4">{PHONE_DISPLAY}</a>.
+                {tRich("Thanks, {name}. We’ll call you at {phone} to confirm the details.", {
+                  name: values.name.split(" ")[0],
+                  phone: <span className="tp-num">{values.phone}</span>,
+                })}{" "}
+                {tRich("If it’s an emergency, call us now at {phone}.", {
+                  phone: (
+                    <a href={PHONE_HREF} className="tp-num font-semibold text-ink underline underline-offset-4">{PHONE_DISPLAY}</a>
+                  ),
+                })}
               </p>
             </div>
           ) : (
@@ -183,7 +195,9 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                   className="mb-6 rounded-[4px] border border-err bg-[#fef2f2] p-4 outline-none focus-visible:outline-3 focus-visible:outline-err"
                 >
                   <p id={id("summary-title")} className="font-body text-[16px] font-semibold text-err">
-                    Please fix {errorList.length === 1 ? "1 field" : `${errorList.length} fields`} before sending:
+                    {errorList.length === 1
+                      ? t("Please fix 1 field before sending:")
+                      : t("Please fix {count} fields before sending:", { count: errorList.length })}
                   </p>
                   <ul className="mt-2 list-disc pl-5">
                     {errorList.map((f) => (
@@ -198,14 +212,14 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
               )}
 
               <p className="mb-5 font-body text-[14px] text-steel-600">
-                Fields marked <span className="text-err">*</span> are required.
+                {tRich("Fields marked {star} are required.", { star: <span className="text-err">*</span> })}
               </p>
 
               <fieldset>
-                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">Your contact details</legend>
+                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">{t("Your contact details")}</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor={id("name")} className={label}>Full name{req}</label>
+                    <label htmlFor={id("name")} className={label}>{t("Full name")}{req}</label>
                     <input
                       id={id("name")}
                       type="text"
@@ -221,7 +235,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                     {fieldError("name")}
                   </div>
                   <div>
-                    <label htmlFor={id("phone")} className={label}>Phone{req}</label>
+                    <label htmlFor={id("phone")} className={label}>{t("Phone")}{req}</label>
                     <input
                       id={id("phone")}
                       type="tel"
@@ -239,7 +253,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                   </div>
                   <div>
                     <label htmlFor={id("email")} className={label}>
-                      Email <span className="font-normal text-steel-600">(optional)</span>
+                      {t("Email")} <span className="font-normal text-steel-600">{t("(optional)")}</span>
                     </label>
                     <input
                       id={id("email")}
@@ -255,7 +269,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                     {fieldError("email")}
                   </div>
                   <div>
-                    <label htmlFor={id("location")} className={label}>Town or ZIP code{req}</label>
+                    <label htmlFor={id("location")} className={label}>{t("Town or ZIP code")}{req}</label>
                     <input
                       id={id("location")}
                       type="text"
@@ -274,7 +288,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
               </fieldset>
 
               <fieldset className="mt-8 border-t border-steel-300 pt-6">
-                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">About the job</legend>
+                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">{t("About the job")}</legend>
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <fieldset
@@ -283,11 +297,11 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                     aria-describedby={describedBy("property")}
                     className="outline-none"
                   >
-                    <legend className={label}>Property type{req}</legend>
+                    <legend className={label}>{t("Property type")}{req}</legend>
                     <div className="grid grid-cols-2 gap-2">
                       {PROPERTY.map((p) => (
                         <label
-                          key={p}
+                          key={p.value}
                           className={cn(
                             "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[4px] border px-3.5 font-body text-[16px] text-ink transition-colors duration-200 has-[:checked]:border-ink has-[:checked]:bg-heat-pale",
                             show("property") ? "border-err" : "border-steel-300",
@@ -296,13 +310,13 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                           <input
                             type="radio"
                             name="property"
-                            value={p}
-                            checked={values.property === p}
-                            onChange={() => set("property", p)}
+                            value={p.value}
+                            checked={values.property === p.value}
+                            onChange={() => set("property", p.value)}
                             onBlur={blur("property")}
                             className="h-4 w-4 accent-ink"
                           />
-                          {p}
+                          {t(p.label)}
                         </label>
                       ))}
                     </div>
@@ -310,7 +324,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                   </fieldset>
 
                   <div>
-                    <label htmlFor={id("service")} className={label}>Service needed{req}</label>
+                    <label htmlFor={id("service")} className={label}>{t("Service needed")}{req}</label>
                     <select
                       id={id("service")}
                       required
@@ -321,9 +335,15 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                       onBlur={blur("service")}
                       className={cn(inputBase, "pr-9", border("service"), !values.service && "text-steel-600")}
                     >
-                      <option value="">Choose a service</option>
+                      <option value="">{t("Choose a service")}</option>
                       {FORM_SERVICES.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>
+                          {s === "Heating or cooling repair"
+                            ? t("Heating or cooling repair")
+                            : s === "Something else"
+                              ? t("Something else")
+                              : t(s)}
+                        </option>
                       ))}
                     </select>
                     {fieldError("service")}
@@ -336,7 +356,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                   aria-describedby={describedBy("urgency")}
                   className="mt-5 outline-none"
                 >
-                  <legend className={label}>How soon do you need help?{req}</legend>
+                  <legend className={label}>{t("How soon do you need help?")}{req}</legend>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {URGENCY.map((u) => (
                       <label
@@ -355,22 +375,23 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                           onBlur={blur("urgency")}
                           className="h-4 w-4 shrink-0 accent-ink"
                         />
-                        {u.label}
+                        {t(u.label)}
                       </label>
                     ))}
                   </div>
                   {fieldError("urgency")}
                   {values.urgency === "emergency" && (
                     <p className="mt-3 rounded-[4px] bg-heat-pale p-3 font-body text-[15px] text-ink">
-                      For the fastest response, also call{" "}
-                      <a href={PHONE_HREF} className="tp-num font-semibold underline underline-offset-4">{PHONE_DISPLAY}</a>.
+                      {tRich("For the fastest response, also call {phone}.", {
+                        phone: <a href={PHONE_HREF} className="tp-num font-semibold underline underline-offset-4">{PHONE_DISPLAY}</a>,
+                      })}
                     </p>
                   )}
                 </fieldset>
 
                 <div className="mt-5">
                   <label htmlFor={id("details")} className={label}>
-                    What’s happening? <span className="font-normal text-steel-600">(optional)</span>
+                    {t("What’s happening?")} <span className="font-normal text-steel-600">{t("(optional)")}</span>
                   </label>
                   <textarea
                     id={id("details")}
@@ -381,7 +402,7 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                     className={cn(inputBase, "border-steel-300 py-3 leading-[1.5]")}
                   />
                   <p id={id("details-help")} className="mt-1.5 font-body text-[14px] text-steel-600">
-                    For example: “Walk-in reading 48°F since this morning, compressor running nonstop.”
+                    {t("For example: “Walk-in reading 48°F since this morning, compressor running nonstop.”")}
                   </p>
                 </div>
               </fieldset>
@@ -400,16 +421,19 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                     className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
                   />
                   <span>
-                    I agree to receive text and email messages from Thermopair about this request. I can opt out
-                    anytime per the{" "}
-                    <Link href="/privacy-policy/" className="underline underline-offset-2">Privacy Policy</Link>.{req}
+                    {tRich("I agree to receive text and email messages from Thermopair about this request. I can opt out anytime per the {policy}.", {
+                      policy: (
+                        <Link href={lp("/privacy-policy/")} className="underline underline-offset-2">{t("Privacy Policy")}</Link>
+                      ),
+                    })}
+                    {req}
                   </span>
                 </label>
                 {fieldError("consent")}
               </div>
 
               <button type="submit" className={cn(btnPrimary, "mt-7 w-full sm:w-auto sm:px-10")}>
-                Send request
+                {t("Send request")}
               </button>
             </form>
           )}

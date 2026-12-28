@@ -256,8 +256,9 @@ export async function getRelatedPosts(post: BlogPost, limit = 3): Promise<BlogPo
   return [...same, ...rest].slice(0, limit);
 }
 
-export function formatPostDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+/** `locale` is a BCP 47 tag (the page language's LANG_META[lang].html). */
+export function formatPostDate(iso: string, locale = "en-US") {
+  return new Date(iso).toLocaleDateString(locale, {
     month: "long",
     day: "numeric",
     year: "numeric",

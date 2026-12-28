@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 
+import { lp, t, tRich, tr } from "@/i18n/server";
 import { TOWN_BY_SLUG, areaHref, type Town } from "@/lib/areas";
 import { SERVICE_BY_SLUG, type Faq } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -31,35 +32,53 @@ import {
  * the rich result is invalid.
  */
 export function areaFaqs(town: Town): Faq[] {
+  const vars = { town: town.name };
   return [
     {
-      q: `Do you charge extra to come out to ${town.name}?`,
-      a: `${town.name} is inside our regular service area, so there is no out-of-area surcharge. You get a clear estimate, and if we find a hidden problem, we check with you before any extra repair.`,
+      q: t("Do you charge extra to come out to {town}?", vars),
+      a: t(
+        "{town} is inside our regular service area, so there is no out-of-area surcharge. You get a clear estimate, and if we find a hidden problem, we check with you before any extra repair.",
+        vars,
+      ),
     },
     {
-      q: `Can you handle an emergency in ${town.name} at night or on a weekend?`,
-      a: `Yes. We run a 24/7 line for heating, cooling and refrigeration failures. Call ${PHONE_DISPLAY} and tell us what has happened — we will be straight with you about when we can get there.`,
+      q: t("Can you handle an emergency in {town} at night or on a weekend?", vars),
+      a: t(
+        "Yes. We run a 24/7 line for heating, cooling and refrigeration failures. Call {phone} and tell us what has happened — we will be straight with you about when we can get there.",
+        { phone: PHONE_DISPLAY },
+      ),
     },
     {
-      q: `Do you work on commercial equipment in ${town.name}, or only homes?`,
-      a: "Both. Alongside residential heating and cooling we service commercial HVAC and refrigeration — walk-in coolers, reach-ins, rooftop units and draft beer systems.",
+      q: t("Do you work on commercial equipment in {town}, or only homes?", vars),
+      a: t(
+        "Both. Alongside residential heating and cooling we service commercial HVAC and refrigeration — walk-in coolers, reach-ins, rooftop units and draft beer systems.",
+      ),
     },
   ];
 }
 
-export default function AreaDetail({ town }: { town: Town }) {
-  const services = town.featured.map((slug) => SERVICE_BY_SLUG[slug]).filter(Boolean);
-  const nearby = town.nearby.map((slug) => TOWN_BY_SLUG[slug]).filter(Boolean);
+/** A town's text fields in the page's language; the name and slugs stay as they are. */
+function localTown(town: Town): Town {
+  return { ...tr(town), name: town.name, nearby: town.nearby, featured: town.featured };
+}
+
+/** Takes the original (English) town and translates it for display. */
+export default function AreaDetail({ town: original }: { town: Town }) {
+  const town = localTown(original);
+  // ServiceGrid translates the cards itself, so it gets the original services.
+  const services = original.featured.map((slug) => SERVICE_BY_SLUG[slug]).filter(Boolean);
+  const nearby = original.nearby.map((slug) => TOWN_BY_SLUG[slug]).filter(Boolean).map(localTown);
+  const vars = { town: town.name };
 
   const facts = [
-    { label: "Town", value: `${town.name}, Massachusetts` },
-    { label: "County", value: town.county },
-    { label: "Who we serve", value: "Homes and businesses" },
-    { label: "Emergencies", value: "Call 24/7" },
-    { label: "Pricing", value: "Clear estimate; you approve any extra repair" },
+    { label: t("Town"), value: t("{town}, Massachusetts", vars) },
+    { label: t("County"), value: town.county },
+    { label: t("Who we serve"), value: t("Homes and businesses") },
+    { label: t("Emergencies"), value: t("Call 24/7") },
+    { label: t("Pricing"), value: t("Clear estimate; you approve any extra repair") },
   ];
 
-  const faqs = areaFaqs(town);
+  const faqs = areaFaqs(original);
 
   return (
     <>
@@ -67,8 +86,8 @@ export default function AreaDetail({ town }: { town: Town }) {
         <div className={cn("tp-grad-hero", padStart, padEnd, "py-10 md:py-14 lg:py-16")}>
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Service area", href: "/service-area/" },
+              { label: t("Home"), href: "/" },
+              { label: t("Service area"), href: "/service-area/" },
               { label: town.name },
             ]}
           />
@@ -79,15 +98,15 @@ export default function AreaDetail({ town }: { town: Town }) {
             id="area-title"
             className="max-w-[20ch] font-heading text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.01em]"
           >
-            HVAC &amp; refrigeration service in {town.name}, MA
+            {t("HVAC & refrigeration service in {town}, MA", vars)}
           </h1>
           <p className="mt-5 max-w-[56ch] font-body text-[18px] leading-[1.65] text-steel-100">{town.short}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={PHONE_HREF} className={btnLight}>
               <Phone aria-hidden="true" className="h-[18px] w-[18px]" />
-              Call <span className="tp-num">{PHONE_DISPLAY}</span>
+              {tRich("Call {phone}", { phone: <span className="tp-num">{PHONE_DISPLAY}</span> })}
             </a>
-            <a href="#request-service" className={btnOnDark}>Request service</a>
+            <a href="#request-service" className={btnOnDark}>{t("Request service")}</a>
           </div>
         </div>
       </section>
@@ -96,7 +115,7 @@ export default function AreaDetail({ town }: { town: Town }) {
         <div className={cn(container, "grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16")}>
           <div>
             <h2 id="area-overview" className="font-heading text-[clamp(1.5rem,2.8vw,2.125rem)] font-bold leading-[1.2] text-ink">
-              What we do in {town.name}
+              {t("What we do in {town}", vars)}
             </h2>
             <div className="mt-5 grid max-w-[68ch] gap-4 font-body text-[17px] leading-[1.7] text-steel-700 md:text-[18px]">
               {town.intro.map((p) => (
@@ -104,8 +123,8 @@ export default function AreaDetail({ town }: { town: Town }) {
               ))}
             </div>
           </div>
-          <aside aria-label="At a glance" className="self-start">
-            <h3 className="border-b-2 border-ink pb-3 font-heading text-[19px] font-bold text-ink">At a glance</h3>
+          <aside aria-label={t("At a glance")} className="self-start">
+            <h3 className="border-b-2 border-ink pb-3 font-heading text-[19px] font-bold text-ink">{t("At a glance")}</h3>
             <dl>
               {facts.map(({ label, value }) => (
                 <div key={label} className="border-b border-steel-300 py-4">
@@ -123,11 +142,11 @@ export default function AreaDetail({ town }: { town: Town }) {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               id="area-services"
-              eyebrow="Services"
-              title={`What we're called for most in ${town.name}`}
+              eyebrow={t("Services")}
+              title={t("What we're called for most in {town}", vars)}
             />
-            <Link href="/services/" className={cn(btnOnLight, "min-h-11 shrink-0 px-5 text-[15px]")}>
-              View all services
+            <Link href={lp("/services/")} className={cn(btnOnLight, "min-h-11 shrink-0 px-5 text-[15px]")}>
+              {t("View all services")}
             </Link>
           </div>
           <ServiceGrid services={services} className="mt-8" />
@@ -136,7 +155,7 @@ export default function AreaDetail({ town }: { town: Town }) {
 
       <section aria-labelledby="area-faq" className="bg-white py-14 md:py-20">
         <div className={cn(container, "grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16")}>
-          <SectionHeading id="area-faq" eyebrow="FAQ" title={`Working with us in ${town.name}`} />
+          <SectionHeading id="area-faq" eyebrow={t("FAQ")} title={t("Working with us in {town}", vars)} />
           <FaqList items={faqs} />
         </div>
       </section>
@@ -145,31 +164,34 @@ export default function AreaDetail({ town }: { town: Town }) {
         <div className={container}>
           <SectionHeading
             id="area-nearby"
-            eyebrow="Nearby"
-            title="We also serve these towns"
-            lead={`If you're close to ${town.name} but not in it, we most likely still cover you — and if we don't, we'll say so on the call.`}
+            eyebrow={t("Nearby")}
+            title={t("We also serve these towns")}
+            lead={t(
+              "If you're close to {town} but not in it, we most likely still cover you — and if we don't, we'll say so on the call.",
+              vars,
+            )}
           />
           <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {nearby.map((t) => (
-              <li key={t.slug}>
-                <Link href={areaHref(t.slug)} className="group block border-t-2 border-ink py-5">
+            {nearby.map((n) => (
+              <li key={n.slug}>
+                <Link href={lp(areaHref(n.slug))} className="group block border-t-2 border-ink py-5">
                   <h3 className="font-heading text-[20px] font-bold leading-[1.3] text-ink group-hover:underline group-hover:underline-offset-4">
-                    {t.name}
+                    {n.name}
                   </h3>
-                  <p className="mt-1.5 font-body text-[16px] leading-[1.55] text-steel-600">{t.short}</p>
+                  <p className="mt-1.5 font-body text-[16px] leading-[1.55] text-steel-600">{n.short}</p>
                 </Link>
               </li>
             ))}
           </ul>
           <p className="mt-8 font-body text-[16px] text-steel-600">
-            <Link href="/service-area/" className="font-semibold text-purple-deep underline underline-offset-4">
-              See every town we serve
+            <Link href={lp("/service-area/")} className="font-semibold text-purple-deep underline underline-offset-4">
+              {t("See every town we serve")}
             </Link>
           </p>
         </div>
       </section>
 
-      <ClosingCta title={`Need an HVAC or refrigeration technician in ${town.name}?`} />
+      <ClosingCta title="Need an HVAC or refrigeration technician in {town}?" vars={vars} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 
+import { lp, t, tRich } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { OWNER_IMG, PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnLight, btnOnDark, padEnd } from "./ui";
 
@@ -24,7 +25,7 @@ export default function Refrigeration() {
       <div className="relative order-2 aspect-[4/3] lg:order-1 lg:aspect-auto lg:min-h-[600px]">
         <Image
           src={`${OWNER_IMG}/rooftop-sunset.jpg`}
-          alt="Commercial rooftop units at sunset, with a ladder set against a condensing unit"
+          alt={t("Commercial rooftop units at sunset, with a ladder set against a condensing unit")}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"
@@ -36,16 +37,18 @@ export default function Refrigeration() {
           id="refrigeration-title"
           surface="dark"
           showEyebrow
-          eyebrow="Commercial refrigeration"
-          title="When your cooler goes down, your business can’t wait"
-          lead="Restaurants, bars and food-service businesses depend on refrigeration every hour they’re open. We repair and maintain walk-in coolers, freezers, reach-in units and draft beer systems — and we understand what’s at stake when product is on the line."
+          eyebrow={t("Commercial refrigeration")}
+          title={t("When your cooler goes down, your business can’t wait")}
+          lead={t(
+            "Restaurants, bars and food-service businesses depend on refrigeration every hour they’re open. We repair and maintain walk-in coolers, freezers, reach-in units and draft beer systems — and we understand what’s at stake when product is on the line.",
+          )}
         />
 
-        <h3 className="mt-8 font-heading text-[19px] font-bold text-white">Call us if you notice:</h3>
+        <h3 className="mt-8 font-heading text-[19px] font-bold text-white">{t("Call us if you notice:")}</h3>
         <ul className="mt-3">
           {SYMPTOMS.map((s) => (
             <li key={s} className="border-t border-white/15 py-3 font-body text-[16px] leading-[1.5] text-steel-300 last:border-b">
-              {s}
+              {t(s)}
             </li>
           ))}
         </ul>
@@ -53,14 +56,16 @@ export default function Refrigeration() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={PHONE_HREF} className={btnLight}>
             <Phone aria-hidden="true" className="h-[18px] w-[18px]" />
-            Call for emergency service
+            {t("Call for emergency service")}
           </a>
-          <Link href="/services/commercial-refrigeration/" className={btnOnDark}>
-            Refrigeration services
+          <Link href={lp("/services/commercial-refrigeration/")} className={btnOnDark}>
+            {t("Refrigeration services")}
           </Link>
         </div>
         <p className="mt-4 font-body text-[15px] text-steel-300">
-          24/7 emergency line: <a href={PHONE_HREF} className="tp-num font-semibold text-white underline underline-offset-4">{PHONE_DISPLAY}</a>
+          {tRich("24/7 emergency line: {phone}", {
+            phone: <a href={PHONE_HREF} className="tp-num font-semibold text-white underline underline-offset-4">{PHONE_DISPLAY}</a>,
+          })}
         </p>
       </div>
     </section>

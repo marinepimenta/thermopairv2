@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import Breadcrumbs, { type Crumb } from "@/components/thermopair/Breadcrumbs";
 import { container, padEnd, padStart } from "@/components/thermopair/ui";
+import { LANG_META } from "@/i18n/config";
+import { getLang, lp, t, tRich } from "@/i18n/server";
 import {
   BLOG_CATEGORIES,
   CATEGORY_BY_SLUG,
@@ -21,7 +23,16 @@ export function postImageSrc(src: string) {
   return src.startsWith("/") ? `${BASE}${src}` : src;
 }
 
-/** Gradient hero shared by the blog index and category pages. */
+/** On non-English pages: the posts themselves are only published in English. */
+export function EnglishOnlyNote({ className }: { className?: string }) {
+  if (getLang() === "en") return null;
+  return <p className={cn("font-body text-[15px] text-steel-300", className)}>{t("Our articles are written in English.")}</p>;
+}
+
+/**
+ * Gradient hero shared by the blog index and category pages. Callers pass
+ * translated text and breadcrumb labels (Breadcrumbs localizes the hrefs).
+ */
 export function BlogHero({
   crumbs,
   eyebrow,
@@ -45,6 +56,7 @@ export function BlogHero({
           {title}
         </h1>
         <p className="mt-5 max-w-[60ch] font-body text-[18px] leading-[1.65] text-steel-100">{lead}</p>
+        <EnglishOnlyNote className="mt-4" />
       </div>
     </section>
   );
@@ -52,11 +64,11 @@ export function BlogHero({
 
 /** One-row category filter: plain text links, the current one underlined in ink. */
 export function CategoryNav({ current }: { current?: string }) {
-  const items = [{ slug: "", name: "All posts", href: "/blog/" }].concat(
-    BLOG_CATEGORIES.map((c) => ({ slug: c.slug, name: c.name, href: categoryHref(c.slug) })),
+  const items = [{ slug: "", name: t("All posts"), href: lp("/blog/") }].concat(
+    BLOG_CATEGORIES.map((c) => ({ slug: c.slug, name: t(c.name), href: lp(categoryHref(c.slug)) })),
   );
   return (
-    <nav aria-label="Blog categories" className="border-b border-steel-200 bg-white">
+    <nav aria-label={t("Blog categories")} className="border-b border-steel-200 bg-white">
       <ul className={cn(container, "flex gap-6 overflow-x-auto py-4")}>
         {items.map((c) => {
           const active = (current ?? "") === c.slug;
@@ -81,14 +93,17 @@ export function CategoryNav({ current }: { current?: string }) {
 }
 
 export function PostMeta({ post, className }: { post: BlogPost; className?: string }) {
-  const cats = post.categorySlugs.map((s) => CATEGORY_BY_SLUG[s]?.name).filter(Boolean);
+  const cats = post.categorySlugs
+    .map((s) => CATEGORY_BY_SLUG[s]?.name)
+    .filter((name): name is string => Boolean(name))
+    .map((name) => t(name));
   return (
     <p className={cn("font-body text-[15px] text-steel-600", className)}>
       {cats.length > 0 && <span className="font-semibold text-heat-text">{cats.join(" · ")}</span>}
       {cats.length > 0 && <span aria-hidden="true"> · </span>}
-      <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+      <time dateTime={post.date}>{formatPostDate(post.date, LANG_META[getLang()].html)}</time>
       <span aria-hidden="true"> · </span>
-      {readingMinutes(post.html)} min read
+      {t("{minutes} min read", { minutes: readingMinutes(post.html) })}
     </p>
   );
 }
@@ -97,7 +112,7 @@ export function PostMeta({ post, className }: { post: BlogPost; className?: stri
 export function PostRow({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
   return (
     <Link
-      href={blogHref(post.slug)}
+      href={lp(blogHref(post.slug))}
       className={cn(
         "group grid gap-5 border-t-2 border-ink py-6",
         featured ? "md:grid-cols-[1.2fr_1fr] md:gap-10" : post.image && "sm:grid-cols-[200px_1fr]",
@@ -127,8 +142,8 @@ export function PostRow({ post, featured = false }: { post: BlogPost; featured?:
         </h3>
         <p className="mt-2 max-w-[62ch] font-body text-[16px] leading-[1.6] text-steel-600">{post.excerpt}</p>
         <span className="mt-3 inline-block font-body text-[15px] font-semibold text-purple-deep underline underline-offset-4">
-          Read more
-          <span className="sr-only"> about {post.title}</span>
+          {t("Read more")}
+          <span className="sr-only"> {t("about {title}", { title: post.title })}</span>
         </span>
       </div>
     </Link>
@@ -139,7 +154,7 @@ export function PostList({ posts, featureFirst = false }: { posts: BlogPost[]; f
   if (posts.length === 0) {
     return (
       <p className="border-t-2 border-ink py-6 font-body text-[17px] text-steel-600">
-        No posts here yet. Check back soon.
+        {t("No posts here yet. Check back soon.")}
       </p>
     );
   }
@@ -161,8 +176,9 @@ export function SampleNotice() {
   return (
     <div className="border-b border-heat/40 bg-heat-pale">
       <p className={cn(container, "py-3 font-body text-[15px] text-ink")}>
-        <strong className="font-semibold">Sample post.</strong> Placeholder content shown until the WordPress blog is
-        connected.
+        {tRich("{label} Placeholder content shown until the WordPress blog is connected.", {
+          label: <strong className="font-semibold">{t("Sample post.")}</strong>,
+        })}
       </p>
     </div>
   );

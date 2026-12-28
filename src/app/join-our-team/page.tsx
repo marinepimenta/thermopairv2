@@ -11,6 +11,8 @@ import {
   padEnd,
   padStart,
 } from "@/components/thermopair/ui";
+import { langOf } from "@/i18n/config";
+import { alternates, setLang, t } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 
 /**
@@ -76,42 +78,43 @@ const LOOKING_FOR = [
   "You leave a site cleaner than you found it.",
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "HVAC & Refrigeration Jobs in Worcester County, MA | Thermopair" },
-  description:
-    "HVAC and commercial refrigeration jobs at Thermopair in Worcester County, MA. Service, refrigeration, installation and apprentice roles. Apply online.",
-  alternates: { canonical: "/join-our-team/" },
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang?: string }> }): Promise<Metadata> {
+  setLang(langOf(await params));
+  return {
+    title: { absolute: t("HVAC & Refrigeration Jobs in Worcester County, MA | Thermopair") },
+    description: t("HVAC and commercial refrigeration jobs at Thermopair in Worcester County, MA. Service, refrigeration, installation and apprentice roles. Apply online."),
+    alternates: alternates("/join-our-team/"),
+  };
+}
 
-export default function JoinOurTeamPage() {
+export default async function JoinOurTeamPage({ params }: { params: Promise<{ lang?: string }> }) {
+  setLang(langOf(await params));
   return (
     <PageShell>
       <section aria-labelledby="careers-title" className="tp-dark grid bg-ink text-white lg:grid-cols-2">
         <div className={cn("tp-grad-hero", padStart, padEnd, "py-10 md:py-14 lg:py-16 lg:pr-16")}>
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Join our team" }]} />
+          <Breadcrumbs items={[{ label: t("Home"), href: "/" }, { label: t("Join our team") }]} />
           <p className="mb-3 mt-8 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-heat">
-            Careers · Worcester County, MA
+            {t("Careers · Worcester County, MA")}
           </p>
           <h1
             id="careers-title"
             className="max-w-[18ch] font-heading text-[clamp(2.125rem,4.4vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.01em]"
           >
-            Work with us
+            {t("Work with us")}
           </h1>
           <p className="mt-5 max-w-[56ch] font-body text-[18px] leading-[1.65] text-steel-100">
-            We’re a local HVAC and refrigeration team in Central Massachusetts. If you do careful work, explain it
-            honestly and want to be trusted to get on with it, we’d like to hear from you — whether you’ve been in the
-            trade twenty years or are looking for a way in.
+            {t("We’re a local HVAC and refrigeration team in Central Massachusetts. If you do careful work, explain it honestly and want to be trusted to get on with it, we’d like to hear from you — whether you’ve been in the trade twenty years or are looking for a way in.")}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#apply" className={btnLight}>Apply now</a>
+            <a href="#apply" className={btnLight}>{t("Apply now")}</a>
           </div>
         </div>
 
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[520px]">
           <Image
             src={`${BASE}/thermopair/work/rtu-rheem-commercial.jpg`}
-            alt="A commercial rooftop packaged unit installed by the Thermopair team"
+            alt={t("A commercial rooftop packaged unit installed by the Thermopair team")}
             fill
             loading="eager"
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -124,15 +127,15 @@ export default function JoinOurTeamPage() {
         <div className={container}>
           <SectionHeading
             id="roles-title"
-            eyebrow="The work"
-            title="The kinds of people we hire"
-            lead="We’re not always recruiting for every one of these, but we read every application and keep good ones on file. Tell us which fits you."
+            eyebrow={t("The work")}
+            title={t("The kinds of people we hire")}
+            lead={t("We’re not always recruiting for every one of these, but we read every application and keep good ones on file. Tell us which fits you.")}
           />
           <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
             {ROLES.map((r) => (
               <li key={r.title} className="border-t-2 border-ink pt-5">
-                <h3 className="font-heading text-[20px] font-bold leading-[1.3] text-ink">{r.title}</h3>
-                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{r.text}</p>
+                <h3 className="font-heading text-[20px] font-bold leading-[1.3] text-ink">{t(r.title)}</h3>
+                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{t(r.text)}</p>
               </li>
             ))}
           </ul>
@@ -141,18 +144,17 @@ export default function JoinOurTeamPage() {
 
       <section aria-labelledby="offer-title" className="bg-paper py-14 md:py-20">
         <div className={container}>
-          <SectionHeading id="offer-title" eyebrow="What it’s like" title="What you can expect from us" />
+          <SectionHeading id="offer-title" eyebrow={t("What it’s like")} title={t("What you can expect from us")} />
           <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {OFFER.map((o) => (
               <li key={o.title} className="border-t-2 border-ink pt-5">
-                <h3 className="font-heading text-[19px] font-bold leading-[1.3] text-ink">{o.title}</h3>
-                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{o.text}</p>
+                <h3 className="font-heading text-[19px] font-bold leading-[1.3] text-ink">{t(o.title)}</h3>
+                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{t(o.text)}</p>
               </li>
             ))}
           </ul>
           <p className="mt-10 max-w-[70ch] font-body text-[16px] leading-[1.6] text-steel-600">
-            Pay depends on your certification and experience, and we’ll talk about it openly on the first call rather
-            than making you guess from a range.
+            {t("Pay depends on your certification and experience, and we’ll talk about it openly on the first call rather than making you guess from a range.")}
           </p>
         </div>
       </section>
@@ -161,8 +163,8 @@ export default function JoinOurTeamPage() {
         <div className={cn(container, "grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16")}>
           <SectionHeading
             id="looking-title"
-            eyebrow="What we look for"
-            title="More about how you work than what’s on your résumé"
+            eyebrow={t("What we look for")}
+            title={t("More about how you work than what’s on your résumé")}
           />
           <ul>
             {LOOKING_FOR.map((item) => (
@@ -170,7 +172,7 @@ export default function JoinOurTeamPage() {
                 key={item}
                 className="border-t border-steel-300 py-4 font-body text-[17px] leading-[1.5] text-steel-700 last:border-b"
               >
-                {item}
+                {t(item)}
               </li>
             ))}
           </ul>

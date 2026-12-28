@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { t } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { IMG, SectionHeading, btnLight, container, padStart } from "./ui";
 
@@ -37,18 +38,18 @@ export default function HowWeWork() {
         <div className={container}>
           <SectionHeading
             id="process-title"
-            eyebrow="How we work"
-            title="A clear process, explained at every step"
-            lead="Whether it’s your living room or your kitchen line, every visit follows the same four steps."
+            eyebrow={t("How we work")}
+            title={t("A clear process, explained at every step")}
+            lead={t("Whether it’s your living room or your kitchen line, every visit follows the same four steps.")}
           />
           <ol className="mt-12 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
               <li key={step.title} className="border-t-2 border-ink pt-5">
                 <span className="tp-num font-heading text-[15px] font-bold text-heat-text">
-                  Step {i + 1}
+                  {t("Step {n}", { n: i + 1 })}
                 </span>
-                <h3 className="mt-2 font-heading text-[20px] font-bold leading-[1.25] text-ink">{step.title}</h3>
-                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{step.text}</p>
+                <h3 className="mt-2 font-heading text-[20px] font-bold leading-[1.25] text-ink">{t(step.title)}</h3>
+                <p className="mt-2 font-body text-[16px] leading-[1.6] text-steel-600">{t(step.text)}</p>
               </li>
             ))}
           </ol>
@@ -60,26 +61,28 @@ export default function HowWeWork() {
           <SectionHeading
             id="maintenance-title"
             surface="purple"
-            eyebrow="Maintenance & efficiency"
-            title="Prevent the breakdown instead of paying for it"
-            lead="Regular maintenance keeps heating, cooling and refrigeration equipment running efficiently, extends its life and lowers the odds of a failure on the coldest night — or the busiest Friday."
+            eyebrow={t("Maintenance & efficiency")}
+            title={t("Prevent the breakdown instead of paying for it")}
+            lead={t(
+              "Regular maintenance keeps heating, cooling and refrigeration equipment running efficiently, extends its life and lowers the odds of a failure on the coldest night — or the busiest Friday.",
+            )}
           />
-          <h3 className="mt-8 font-heading text-[19px] font-bold text-white">A maintenance visit includes</h3>
+          <h3 className="mt-8 font-heading text-[19px] font-bold text-white">{t("A maintenance visit includes")}</h3>
           <ul className="mt-3">
             {MAINTENANCE.map((item) => (
               <li key={item} className="border-t border-white/25 py-3 font-body text-[16px] leading-[1.5] text-purple-pale last:border-b">
-                {item}
+                {t(item)}
               </li>
             ))}
           </ul>
           <a href="#request-service" className={cn(btnLight, "mt-8")}>
-            Ask about maintenance
+            {t("Ask about maintenance")}
           </a>
         </div>
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[560px]">
           <Image
             src={`${IMG}/hvac/technician-split-install.jpg`}
-            alt="Thermopair technician servicing an indoor air conditioning unit"
+            alt={t("Thermopair technician servicing an indoor air conditioning unit")}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"

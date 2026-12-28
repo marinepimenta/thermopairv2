@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 
+import { t } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { PHONE_HREF, btnOnDark, btnPrimary } from "./ui";
 
@@ -17,10 +18,10 @@ export default function MobileCallBar() {
       <div className="mx-auto grid max-w-[560px] grid-cols-2 gap-3">
         <a href={PHONE_HREF} className={cn(btnPrimary, "px-3")}>
           <Phone aria-hidden="true" className="h-[18px] w-[18px]" />
-          Call now
+          {t("Call now")}
         </a>
         <a href="#request-service" className={cn(btnOnDark, "px-3")}>
-          Request service
+          {t("Request service")}
         </a>
       </div>
     </div>

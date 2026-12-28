@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 
+import { t, tRich, tr } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { PHONE_DISPLAY, PHONE_HREF, SectionHeading, container } from "./ui";
 
@@ -43,7 +44,7 @@ export const FAQS = [
   },
 ];
 
-/** Shared accordion, also used on the service pages. */
+/** Shared accordion, also used on the service pages. Callers pass already-translated items. */
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="border-t-2 border-ink">
@@ -67,20 +68,18 @@ export default function Faq() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             id="faq-title"
-            eyebrow="FAQ"
-            title="Common questions"
-            lead={
-              <>
-                Still unsure? Call{" "}
+            eyebrow={t("FAQ")}
+            title={t("Common questions")}
+            lead={tRich("Still unsure? Call {phone} and talk to a technician.", {
+              phone: (
                 <a href={PHONE_HREF} className="tp-num font-semibold text-ink underline underline-offset-4">
                   {PHONE_DISPLAY}
-                </a>{" "}
-                and talk to a technician.
-              </>
-            }
+                </a>
+              ),
+            })}
           />
         </div>
-        <FaqList items={FAQS} />
+        <FaqList items={tr(FAQS)} />
       </div>
     </section>
   );

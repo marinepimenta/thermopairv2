@@ -10,6 +10,8 @@ import {
   serviceSchema,
 } from "@/components/thermopair/Schema";
 import ServiceDetail from "@/components/thermopair/ServiceDetail";
+import { langOf } from "@/i18n/config";
+import { alternates, lp, ogLocale, setLang, t, tr } from "@/i18n/server";
 import { SERVICES, SERVICE_BY_SLUG, serviceHref } from "@/lib/services";
 
 // Static export: only the slugs below exist; anything else is a 404.
@@ -48,23 +50,29 @@ const SEO_TITLES: Record<string, string> = {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; lang?: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const service = SERVICE_BY_SLUG[slug];
-  if (!service) return {};
+  const p = await params;
+  setLang(langOf(p));
+  const { slug } = p;
+  const original = SERVICE_BY_SLUG[slug];
+  if (!original) return {};
+  const service = tr(original);
 
-  const title = SEO_TITLES[slug] ?? `${service.title} in Worcester County, MA`;
+  const title = SEO_TITLES[slug]
+    ? t(SEO_TITLES[slug])
+    : t("{service} in Worcester County, MA", { service: service.title });
 
   return {
     title: { absolute: title },
     description: service.metaDescription,
-    alternates: { canonical: serviceHref(slug) },
+    alternates: alternates(serviceHref(slug)),
     openGraph: {
       type: "article",
       title,
       description: service.metaDescription,
-      url: serviceHref(slug),
+      url: lp(serviceHref(slug)),
+      locale: ogLocale(),
     },
     twitter: { title, description: service.metaDescription },
   };
@@ -73,11 +81,16 @@ export async function generateMetadata({
 export default async function ServicePage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; lang?: string }>;
 }) {
-  const { slug } = await params;
-  const service = SERVICE_BY_SLUG[slug];
-  if (!service) notFound();
+  const p = await params;
+  setLang(langOf(p));
+  const { slug } = p;
+  const original = SERVICE_BY_SLUG[slug];
+  if (!original) notFound();
+  // Translated copy for visible text and structured data; the original stays
+  // English for ServiceDetail (which translates it) and the form's value.
+  const service = tr(original);
 
   return (
     <PageShell>
@@ -85,20 +98,20 @@ export default async function ServicePage({
         data={serviceSchema({
           name: service.title,
           description: service.metaDescription,
-          url: serviceHref(slug),
+          url: lp(serviceHref(slug)),
         })}
       />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services/" },
-          { name: service.title, path: serviceHref(slug) },
+          { name: t("Home"), path: lp("/") },
+          { name: t("Services"), path: lp("/services/") },
+          { name: service.title, path: lp(serviceHref(slug)) },
         ])}
       />
       {service.faqs.length > 0 && <JsonLd data={faqSchema(service.faqs)} />}
 
-      <ServiceDetail service={service} />
-      <RequestForm defaultService={service.title} />
+      <ServiceDetail service={original} />
+      <RequestForm defaultService={original.title} />
     </PageShell>
   );
 }

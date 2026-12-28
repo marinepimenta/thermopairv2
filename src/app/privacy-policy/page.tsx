@@ -4,6 +4,8 @@ import Link from "next/link";
 import LegalDoc, { type LegalSection } from "@/components/thermopair/LegalDoc";
 import PageShell from "@/components/thermopair/PageShell";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/components/thermopair/ui";
+import { langOf } from "@/i18n/config";
+import { alternates, getLang, lp, setLang, t } from "@/i18n/server";
 
 /**
  * NOT LEGAL ADVICE — this must be reviewed by a lawyer before launch.
@@ -22,9 +24,18 @@ import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/components/thermopair/ui";
  * IF ANY OF THAT CHANGES — adding Google Analytics, a Meta pixel, a chat
  * widget or a CRM — sections "Cookies and similar technologies" and "Who we
  * share information with" must be updated in the same change.
+ *
+ * LANGUAGES: the policy text below stays in English in every language on
+ * purpose (a machine-translated legal text is a risk). Only the page chrome
+ * is translated, and non-English pages show a note saying so.
  */
 
 const UPDATED = "21 November 2026";
+
+/** Rendered at page time, so the link points at the page's own language. */
+function RequestLink() {
+  return <Link href={lp("/#request-service")}>send us a message</Link>;
+}
 
 const SECTIONS: LegalSection[] = [
   {
@@ -284,29 +295,37 @@ const SECTIONS: LegalSection[] = [
         </ul>
         <p>
           Thermopair HVAC-R, Dracut, Massachusetts. You can also{" "}
-          <Link href="/#request-service">send us a message</Link> through the site.
+          <RequestLink /> through the site.
         </p>
       </>
     ),
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Thermopair HVAC-R collects, uses, shares and protects personal information from this website and from customers in Worcester County, Massachusetts.",
-  alternates: { canonical: "/privacy-policy/" },
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang?: string }> }): Promise<Metadata> {
+  setLang(langOf(await params));
+  return {
+    title: t("Privacy Policy"),
+    description: t("How Thermopair HVAC-R collects, uses, shares and protects personal information from this website and from customers in Worcester County, Massachusetts."),
+    alternates: alternates("/privacy-policy/"),
+  };
+}
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ params }: { params: Promise<{ lang?: string }> }) {
+  setLang(langOf(await params));
   return (
     <PageShell>
       <LegalDoc
-        title="Privacy Policy"
-        lead="What we collect, why we collect it, who sees it and how to tell us to stop. Written in plain language, and kept to what this site and our service actually do."
+        title={t("Privacy Policy")}
+        lead={t("What we collect, why we collect it, who sees it and how to tell us to stop. Written in plain language, and kept to what this site and our service actually do.")}
         updated={UPDATED}
-        crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
+        crumbs={[{ label: t("Home"), href: "/" }, { label: t("Privacy Policy") }]}
         sections={SECTIONS}
+        note={
+          getLang() !== "en"
+            ? t("This privacy policy is provided in English. If you have a question about it, call or email us and we’ll explain it in your language.")
+            : undefined
+        }
       />
     </PageShell>
   );

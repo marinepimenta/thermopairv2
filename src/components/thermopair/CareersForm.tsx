@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { CircleAlert, CircleCheck } from "lucide-react";
 
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { EMAIL, SectionHeading, btnPrimary, container } from "./ui";
 
@@ -46,42 +47,46 @@ const INITIAL: Values = {
   consent: false,
 };
 
+// value is what Thermopair receives (always English); label is shown translated.
 export const ROLES = [
-  "Service technician (HVAC)",
-  "Refrigeration technician",
-  "Installation technician",
-  "Apprentice / helper",
-  "Not sure — happy to be placed",
+  { value: "Service technician (HVAC)", label: "Service technician (HVAC)" },
+  { value: "Refrigeration technician", label: "Refrigeration technician" },
+  { value: "Installation technician", label: "Installation technician" },
+  { value: "Apprentice / helper", label: "Apprentice / helper" },
+  { value: "Not sure — happy to be placed", label: "Not sure — happy to be placed" },
 ];
 
 const EXPERIENCE = [
-  "No trade experience yet",
-  "Less than 2 years",
-  "2–5 years",
-  "5–10 years",
-  "More than 10 years",
+  { value: "No trade experience yet", label: "No trade experience yet" },
+  { value: "Less than 2 years", label: "Less than 2 years" },
+  { value: "2–5 years", label: "2–5 years" },
+  { value: "5–10 years", label: "5–10 years" },
+  { value: "More than 10 years", label: "More than 10 years" },
 ];
 
-const YES_NO = ["Yes", "No"];
+const YES_NO = [
+  { value: "Yes", label: "Yes" },
+  { value: "No", label: "No" },
+];
 
 type Field = keyof Values;
 
-function validate(v: Values): Partial<Record<Field, string>> {
+function validate(v: Values, t: (english: string) => string): Partial<Record<Field, string>> {
   const e: Partial<Record<Field, string>> = {};
-  if (!v.name.trim()) e.name = "Enter your name.";
+  if (!v.name.trim()) e.name = t("Enter your name.");
   const digits = v.phone.replace(/\D/g, "");
-  if (!digits) e.phone = "Enter a phone number so we can call you.";
-  else if (digits.length < 10) e.phone = "Enter a 10-digit phone number.";
-  if (!v.email.trim()) e.email = "Enter your email — it’s where we’ll reply.";
-  else if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = "Enter an email like name@example.com.";
-  if (!v.location.trim()) e.location = "Enter the town you’d travel from.";
-  if (!v.role) e.role = "Choose the kind of work you’re after.";
-  if (!v.experience) e.experience = "Tell us roughly how long you’ve been in the trade.";
-  if (!v.certified) e.certified = "Let us know about EPA 608 certification.";
-  if (!v.license) e.license = "Let us know about a driver’s licence.";
-  if (!v.oncall) e.oncall = "Let us know about emergency rotation.";
-  if (!v.about.trim()) e.about = "Tell us a little about the work you’ve done.";
-  if (!v.consent) e.consent = "Check this box so we can contact you about your application.";
+  if (!digits) e.phone = t("Enter a phone number so we can call you.");
+  else if (digits.length < 10) e.phone = t("Enter a 10-digit phone number.");
+  if (!v.email.trim()) e.email = t("Enter your email — it’s where we’ll reply.");
+  else if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = t("Enter an email like name@example.com.");
+  if (!v.location.trim()) e.location = t("Enter the town you’d travel from.");
+  if (!v.role) e.role = t("Choose the kind of work you’re after.");
+  if (!v.experience) e.experience = t("Tell us roughly how long you’ve been in the trade.");
+  if (!v.certified) e.certified = t("Let us know about EPA 608 certification.");
+  if (!v.license) e.license = t("Let us know about a driver’s licence.");
+  if (!v.oncall) e.oncall = t("Let us know about emergency rotation.");
+  if (!v.about.trim()) e.about = t("Tell us a little about the work you’ve done.");
+  if (!v.consent) e.consent = t("Check this box so we can contact you about your application.");
   return e;
 }
 
@@ -126,6 +131,7 @@ function YesNoField({
   onSelect: (value: string) => void;
   onBlur: () => void;
 }) {
+  const { t } = useI18n();
   const fieldId = `cf-${name}`;
   const helpId = help ? `${fieldId}-help` : undefined;
   const errorId = invalid ? `${fieldId}-error` : undefined;
@@ -143,7 +149,7 @@ function YesNoField({
       <div className="grid grid-cols-2 gap-2">
         {YES_NO.map((o) => (
           <label
-            key={o}
+            key={o.value}
             className={cn(
               "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[4px] border px-3.5 font-body text-[16px] text-ink transition-colors duration-200 has-[:checked]:border-ink has-[:checked]:bg-heat-pale",
               invalid ? "border-err" : "border-steel-300",
@@ -152,13 +158,13 @@ function YesNoField({
             <input
               type="radio"
               name={name}
-              value={o}
-              checked={value === o}
-              onChange={() => onSelect(o)}
+              value={o.value}
+              checked={value === o.value}
+              onChange={() => onSelect(o.value)}
               onBlur={onBlur}
               className="h-4 w-4 accent-ink"
             />
-            {o}
+            {t(o.label)}
           </label>
         ))}
       </div>
@@ -173,6 +179,7 @@ function YesNoField({
 }
 
 export default function CareersForm() {
+  const { t, tRich, lp } = useI18n();
   const id = (f: string) => `cf-${f}`;
 
   const [values, setValues] = useState<Values>(INITIAL);
@@ -182,7 +189,7 @@ export default function CareersForm() {
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
-  const errors = validate(values);
+  const errors = validate(values, t);
   const show = (f: Field) => (touched[f] || submitAttempted) && errors[f];
 
   function set<K extends Field>(key: K, value: Values[K]) {
@@ -238,19 +245,20 @@ export default function CareersForm() {
           <SectionHeading
             id="apply-title"
             surface="dark"
-            eyebrow="Apply"
-            title="Tell us about yourself"
-            lead="A few details is enough to start. If it looks like a fit, we’ll call you and talk properly."
+            eyebrow={t("Apply")}
+            title={t("Tell us about yourself")}
+            lead={t("A few details is enough to start. If it looks like a fit, we’ll call you and talk properly.")}
           />
           <div className="tp-dark mt-8 border border-white/15 bg-ink/70 p-6 text-white">
-            <p className="font-heading text-[18px] font-semibold">Got a résumé?</p>
+            <p className="font-heading text-[18px] font-semibold">{t("Got a résumé?")}</p>
             <p className="mt-1 font-body text-[15px] leading-[1.55] text-steel-300">
-              Send it to{" "}
-              <a href={`mailto:${EMAIL}?subject=Job%20application`} className="font-semibold text-white underline underline-offset-4">
-                {EMAIL}
-              </a>{" "}
-              after you submit this form, or just mention it below. It’s helpful, not required — we care more about what
-              you’ve actually worked on.
+              {tRich("Send it to {email} after you submit this form, or just mention it below. It’s helpful, not required — we care more about what you’ve actually worked on.", {
+                email: (
+                  <a href={`mailto:${EMAIL}?subject=Job%20application`} className="font-semibold text-white underline underline-offset-4">
+                    {EMAIL}
+                  </a>
+                ),
+              })}
             </p>
           </div>
         </div>
@@ -260,15 +268,20 @@ export default function CareersForm() {
             <div role="status" className="py-8 text-center">
               <CircleCheck aria-hidden="true" className="mx-auto h-12 w-12 text-ok" />
               <h3 ref={successRef} tabIndex={-1} className="mt-4 font-heading text-[24px] font-semibold text-ink outline-none">
-                Application received
+                {t("Application received")}
               </h3>
               <p className="mx-auto mt-2 max-w-[46ch] font-body text-[16px] leading-[1.6] text-steel-600">
-                Thanks, {values.name.split(" ")[0]}. We read every application ourselves and will get back to you at{" "}
-                <span className="font-semibold text-ink">{values.email}</span>. If you want to send a résumé, email it to{" "}
-                <a href={`mailto:${EMAIL}?subject=Job%20application`} className="font-semibold text-ink underline underline-offset-4">
-                  {EMAIL}
-                </a>
-                .
+                {tRich("Thanks, {name}. We read every application ourselves and will get back to you at {email}.", {
+                  name: values.name.split(" ")[0],
+                  email: <span className="font-semibold text-ink">{values.email}</span>,
+                })}{" "}
+                {tRich("If you want to send a résumé, email it to {email}.", {
+                  email: (
+                    <a href={`mailto:${EMAIL}?subject=Job%20application`} className="font-semibold text-ink underline underline-offset-4">
+                      {EMAIL}
+                    </a>
+                  ),
+                })}
               </p>
             </div>
           ) : (
@@ -282,7 +295,9 @@ export default function CareersForm() {
                   className="mb-6 rounded-[4px] border border-err bg-[#fef2f2] p-4 outline-none focus-visible:outline-3 focus-visible:outline-err"
                 >
                   <p id={id("summary-title")} className="font-body text-[16px] font-semibold text-err">
-                    Please fix {errorList.length === 1 ? "1 field" : `${errorList.length} fields`} before sending:
+                    {errorList.length === 1
+                      ? t("Please fix 1 field before sending:")
+                      : t("Please fix {count} fields before sending:", { count: errorList.length })}
                   </p>
                   <ul className="mt-2 list-disc pl-5">
                     {errorList.map((f) => (
@@ -295,14 +310,14 @@ export default function CareersForm() {
               )}
 
               <p className="mb-5 font-body text-[14px] text-steel-600">
-                Fields marked <span className="text-err">*</span> are required.
+                {tRich("Fields marked {star} are required.", { star: <span className="text-err">*</span> })}
               </p>
 
               <fieldset>
-                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">How to reach you</legend>
+                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">{t("How to reach you")}</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor={id("name")} className={label}>Full name{req}</label>
+                    <label htmlFor={id("name")} className={label}>{t("Full name")}{req}</label>
                     <input
                       id={id("name")} type="text" autoComplete="name" required
                       aria-invalid={!!show("name")} aria-describedby={describedBy("name")}
@@ -312,7 +327,7 @@ export default function CareersForm() {
                     {fieldError("name")}
                   </div>
                   <div>
-                    <label htmlFor={id("phone")} className={label}>Phone{req}</label>
+                    <label htmlFor={id("phone")} className={label}>{t("Phone")}{req}</label>
                     <input
                       id={id("phone")} type="tel" inputMode="tel" autoComplete="tel" required
                       aria-invalid={!!show("phone")} aria-describedby={describedBy("phone")}
@@ -322,7 +337,7 @@ export default function CareersForm() {
                     {fieldError("phone")}
                   </div>
                   <div>
-                    <label htmlFor={id("email")} className={label}>Email{req}</label>
+                    <label htmlFor={id("email")} className={label}>{t("Email")}{req}</label>
                     <input
                       id={id("email")} type="email" autoComplete="email" required
                       aria-invalid={!!show("email")} aria-describedby={describedBy("email")}
@@ -332,7 +347,7 @@ export default function CareersForm() {
                     {fieldError("email")}
                   </div>
                   <div>
-                    <label htmlFor={id("location")} className={label}>Town you’d travel from{req}</label>
+                    <label htmlFor={id("location")} className={label}>{t("Town you’d travel from")}{req}</label>
                     <input
                       id={id("location")} type="text" autoComplete="address-level2" required
                       aria-invalid={!!show("location")} aria-describedby={describedBy("location")}
@@ -345,31 +360,31 @@ export default function CareersForm() {
               </fieldset>
 
               <fieldset className="mt-8 border-t border-steel-300 pt-6">
-                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">Your experience</legend>
+                <legend className="mb-4 font-heading text-[18px] font-semibold text-ink">{t("Your experience")}</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor={id("role")} className={label}>What are you looking for?{req}</label>
+                    <label htmlFor={id("role")} className={label}>{t("What are you looking for?")}{req}</label>
                     <select
                       id={id("role")} required
                       aria-invalid={!!show("role")} aria-describedby={describedBy("role")}
                       value={values.role} onChange={(e) => set("role", e.target.value)} onBlur={blur("role")}
                       className={cn(inputBase, "pr-9", border("role"), !values.role && "text-steel-600")}
                     >
-                      <option value="">Choose one</option>
-                      {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                      <option value="">{t("Choose one")}</option>
+                      {ROLES.map((r) => <option key={r.value} value={r.value}>{t(r.label)}</option>)}
                     </select>
                     {fieldError("role")}
                   </div>
                   <div>
-                    <label htmlFor={id("experience")} className={label}>Time in the trade{req}</label>
+                    <label htmlFor={id("experience")} className={label}>{t("Time in the trade")}{req}</label>
                     <select
                       id={id("experience")} required
                       aria-invalid={!!show("experience")} aria-describedby={describedBy("experience")}
                       value={values.experience} onChange={(e) => set("experience", e.target.value)} onBlur={blur("experience")}
                       className={cn(inputBase, "pr-9", border("experience"), !values.experience && "text-steel-600")}
                     >
-                      <option value="">Choose one</option>
-                      {EXPERIENCE.map((x) => <option key={x} value={x}>{x}</option>)}
+                      <option value="">{t("Choose one")}</option>
+                      {EXPERIENCE.map((x) => <option key={x.value} value={x.value}>{t(x.label)}</option>)}
                     </select>
                     {fieldError("experience")}
                   </div>
@@ -378,27 +393,27 @@ export default function CareersForm() {
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <YesNoField
                     {...yesNoProps("certified")}
-                    legend="EPA Section 608 certified?"
-                    help="Required for refrigerant work. We’ll help you get it if you don’t have it yet."
+                    legend={t("EPA Section 608 certified?")}
+                    help={t("Required for refrigerant work. We’ll help you get it if you don’t have it yet.")}
                   />
                   <YesNoField
                     {...yesNoProps("license")}
-                    legend="Valid driver’s licence?"
-                    help="You’ll be driving to sites across Worcester County."
+                    legend={t("Valid driver’s licence?")}
+                    help={t("You’ll be driving to sites across Worcester County.")}
                   />
                 </div>
 
                 <div className="mt-5">
                   <YesNoField
                     {...yesNoProps("oncall")}
-                    legend="Open to the emergency rotation?"
-                    help="We run a 24/7 line. The rotation is shared and paid — it isn’t every night."
+                    legend={t("Open to the emergency rotation?")}
+                    help={t("We run a 24/7 line. The rotation is shared and paid — it isn’t every night.")}
                   />
                 </div>
 
                 <div className="mt-5">
                   <label htmlFor={id("about")} className={label}>
-                    What have you worked on?{req}
+                    {t("What have you worked on?")}{req}
                   </label>
                   <textarea
                     id={id("about")} rows={5} required
@@ -407,8 +422,7 @@ export default function CareersForm() {
                     className={cn(inputBase, "py-3 leading-[1.5]", border("about"))}
                   />
                   <p id={id("about-help")} className="mt-1.5 font-body text-[14px] text-steel-600">
-                    Equipment, systems, the kind of sites you’ve been on — or, if you’re starting out, what’s drawing
-                    you to the trade.
+                    {t("Equipment, systems, the kind of sites you’ve been on — or, if you’re starting out, what’s drawing you to the trade.")}
                   </p>
                   {fieldError("about")}
                 </div>
@@ -423,16 +437,19 @@ export default function CareersForm() {
                     className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
                   />
                   <span>
-                    I agree that Thermopair may contact me about this application and keep these details while it is
-                    considered, as described in the{" "}
-                    <Link href="/privacy-policy/" className="underline underline-offset-2">Privacy Policy</Link>.{req}
+                    {tRich("I agree that Thermopair may contact me about this application and keep these details while it is considered, as described in the {policy}.", {
+                      policy: (
+                        <Link href={lp("/privacy-policy/")} className="underline underline-offset-2">{t("Privacy Policy")}</Link>
+                      ),
+                    })}
+                    {req}
                   </span>
                 </label>
                 {fieldError("consent")}
               </div>
 
               <button type="submit" className={cn(btnPrimary, "mt-7 w-full sm:w-auto sm:px-10")}>
-                Send application
+                {t("Send application")}
               </button>
             </form>
           )}

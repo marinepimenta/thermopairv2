@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { GOOGLE_REVIEWS_URL, GoogleGlyph, ReviewAvatar, Stars, VerifiedGlyph } from "./SocialProof";
 import { SectionHeading, container } from "./ui";
@@ -14,6 +15,9 @@ import { SectionHeading, container } from "./ui";
  * received, so it keeps the longer text previously transcribed from the
  * Google profile. Star ratings were not included in the copy; all reviews
  * are shown as 5 stars.
+ *
+ * Reviews stay in English in every language (verbatim quotes); only the
+ * surrounding UI is translated.
  *
  * To add a new review: append `{ author, quote }` here — the carousel, the
  * card sizing and the arrows all follow the array length on their own.
@@ -73,6 +77,7 @@ const REVIEWS = [
 const CLAMP_AT = 190;
 
 function ReviewCard({ author, quote }: { author: string; quote: string }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const long = quote.length > CLAMP_AT;
 
@@ -83,7 +88,7 @@ function ReviewCard({ author, quote }: { author: string; quote: string }) {
           <ReviewAvatar name={author} />
           <figcaption className="min-w-0 flex-1">
             <span className="block truncate font-body text-[15px] font-semibold text-ink">{author}</span>
-            <span className="font-body text-[13px] text-steel-600">Google review</span>
+            <span className="font-body text-[13px] text-steel-600">{t("Google review")}</span>
           </figcaption>
           <GoogleGlyph size={18} />
         </div>
@@ -91,7 +96,7 @@ function ReviewCard({ author, quote }: { author: string; quote: string }) {
         <div className="mt-4 flex items-center gap-2">
           <Stars size={15} className="text-heat" />
           <VerifiedGlyph />
-          <span className="sr-only">Rated 5 out of 5 stars on Google</span>
+          <span className="sr-only">{t("Rated 5 out of 5 stars on Google")}</span>
         </div>
 
         <blockquote
@@ -109,8 +114,12 @@ function ReviewCard({ author, quote }: { author: string; quote: string }) {
             onClick={() => setOpen((v) => !v)}
             className="mt-3 cursor-pointer self-start font-body text-[14px] font-semibold text-purple-deep underline underline-offset-4 hover:text-purple"
           >
-            {open ? "Read less" : "Read more"}
-            <span className="sr-only"> of {author}’s review</span>
+            <span aria-hidden="true">{open ? t("Read less") : t("Read more")}</span>
+            <span className="sr-only">
+              {open
+                ? t("Read less of {name}’s review", { name: author })
+                : t("Read more of {name}’s review", { name: author })}
+            </span>
           </button>
         )}
       </figure>
@@ -127,13 +136,14 @@ function ArrowButton({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const { t } = useI18n();
   const Icon = dir === "prev" ? ChevronLeft : ChevronRight;
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={dir === "prev" ? "Previous reviews" : "Next reviews"}
+      aria-label={dir === "prev" ? t("Previous reviews") : t("Next reviews")}
       className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-steel-300 bg-white text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white disabled:cursor-default disabled:border-steel-200 disabled:bg-white disabled:text-steel-300"
     >
       <Icon aria-hidden="true" className="h-5 w-5" />
@@ -142,6 +152,7 @@ function ArrowButton({
 }
 
 export default function Reviews() {
+  const { t, tRich } = useI18n();
   const track = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -175,8 +186,8 @@ export default function Reviews() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             id="reviews-title"
-            eyebrow="Customer reviews"
-            title="What homeowners and business owners say"
+            eyebrow={t("Customer reviews")}
+            title={t("What homeowners and business owners say")}
           />
           <div className="hidden shrink-0 gap-3 md:flex">
             <ArrowButton dir="prev" disabled={atStart} onClick={() => nudge(-1)} />
@@ -189,12 +200,13 @@ export default function Reviews() {
               the rating is the claim, not the volume. */}
           <div className="text-center lg:text-left">
             <p className="font-heading text-[clamp(2.125rem,4vw,2.75rem)] font-bold uppercase leading-none tracking-[-0.01em] text-ink">
-              Excellent
+              {t("Excellent")}
             </p>
             <Stars size={28} className="mt-3 justify-center text-heat lg:justify-start" />
             <p className="mt-3 font-body text-[16px] leading-[1.5] text-steel-600">
-              <span className="font-semibold text-ink">5-star rated</span> by homeowners and
-              business owners on Google.
+              {tRich("{rated} by homeowners and business owners on Google.", {
+                rated: <span className="font-semibold text-ink">{t("5-star rated")}</span>,
+              })}
             </p>
             <a
               href={GOOGLE_REVIEWS_URL}
@@ -203,9 +215,9 @@ export default function Reviews() {
               className="mt-4 inline-flex min-h-11 items-center gap-2 font-body text-[15px] font-semibold text-purple-deep underline underline-offset-4 hover:text-purple"
             >
               <GoogleGlyph size={17} />
-              Read reviews on Google
+              {t("Read reviews on Google")}
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              <span className="sr-only">(opens in a new tab)</span>
+              <span className="sr-only">{t("(opens in a new tab)")}</span>
             </a>
           </div>
 
@@ -218,7 +230,7 @@ export default function Reviews() {
             onScroll={sync}
             tabIndex={0}
             role="region"
-            aria-label="Customer reviews from Google, scrollable"
+            aria-label={t("Customer reviews from Google, scrollable")}
             className="scrollbar-hide relative -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
           >
             {REVIEWS.map((r) => (

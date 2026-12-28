@@ -1,4 +1,5 @@
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs";
+import { t } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { container, padEnd, padStart } from "./ui";
 
@@ -14,6 +15,10 @@ export type LegalSection = {
  * prose column. `prose` below is a deliberate, small set of rules rather than
  * a plugin — the only elements these documents use are paragraphs, lists and
  * links, and the site has no other long-form text to justify more.
+ *
+ * i18n: the chrome (labels, contents heading) is translated here; title, lead,
+ * crumbs and note come translated from the page. The sections themselves are
+ * the legal text and are passed through as written.
  */
 const prose = cn(
   "max-w-[68ch] font-body text-[17px] leading-[1.75] text-steel-700",
@@ -30,6 +35,7 @@ export default function LegalDoc({
   updated,
   crumbs,
   sections,
+  note,
 }: {
   title: string;
   lead: string;
@@ -37,6 +43,8 @@ export default function LegalDoc({
   updated: string;
   crumbs: Crumb[];
   sections: LegalSection[];
+  /** Optional short note under the lead (e.g. "this policy is provided in English"). */
+  note?: string;
 }) {
   return (
     <>
@@ -44,7 +52,7 @@ export default function LegalDoc({
         <div className={cn(padStart, padEnd, "pb-12 pt-8 md:pb-16 md:pt-10")}>
           <Breadcrumbs items={crumbs} />
           <p className="mb-3 mt-8 font-body text-[14px] font-semibold uppercase tracking-[0.08em] text-heat">
-            Last updated {updated}
+            {t("Last updated {date}", { date: updated })}
           </p>
           <h1
             id="legal-title"
@@ -53,6 +61,9 @@ export default function LegalDoc({
             {title}
           </h1>
           <p className="mt-5 max-w-[60ch] font-body text-[18px] leading-[1.65] text-steel-100">{lead}</p>
+          {note && (
+            <p className="mt-4 max-w-[60ch] font-body text-[16px] leading-[1.6] text-steel-300">{note}</p>
+          )}
         </div>
       </section>
 
@@ -61,7 +72,7 @@ export default function LegalDoc({
         <div className={cn(container, "grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16")}>
           <nav aria-labelledby="legal-toc" className="lg:sticky lg:top-24 lg:self-start">
             <h2 id="legal-toc" className="border-b-2 border-ink pb-3 font-heading text-[17px] font-bold text-ink">
-              Contents
+              {t("Contents")}
             </h2>
             <ol className="mt-1">
               {sections.map((s, i) => (
