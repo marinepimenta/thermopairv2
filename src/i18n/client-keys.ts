@@ -44,7 +44,7 @@ export const CLIENT_KEYS: string[] = [
   "Enter your town or ZIP code so we can confirm we serve your area.",
   "Equipment, systems, the kind of sites you’ve been on — or, if you’re starting out, what’s drawing you to the trade.",
   "Excellent",
-  "FAQ",
+  "FAQ||nav",
   "Fields marked {star} are required.",
   "For example: “Walk-in reading 48°F since this morning, compressor running nonstop.”",
   "For the fastest response, also call {phone}.",
