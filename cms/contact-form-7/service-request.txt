@@ -1,0 +1,42 @@
+Contact Form 7 setup for the site's "Request service" form (RequestForm.tsx).
+Create the form in WordPress > Contact > Add New, title "Site · Service request",
+and paste each block in its tab. Field names must stay exactly as below.
+
+== Form tab ==
+[text* name] [tel* phone] [email* email] [text location] [text property]
+[text service] [text urgency] [textarea details] [text consent] [text language]
+
+== Mail tab (to Thermopair) ==
+To: thermopair@gmail.com
+From: Thermopair website <wordpress@thermopairhvac.flywheelsites.com>
+Subject: New service request from [name]
+Additional headers: Reply-To: [email]
+Message body:
+New service request from the website.
+
+Name: [name]
+Phone: [phone]
+Email: [email]
+Town / address: [location]
+Property: [property]
+Service: [service]
+Urgency: [urgency]
+Site language: [language]
+Agreed to be contacted: [consent]
+
+Details:
+[details]
+
+== Mail (2) tab: tick "Use Mail (2)" (automatic reply to the customer) ==
+To: [email]
+From: Thermopair HVAC-R <wordpress@thermopairhvac.flywheelsites.com>
+Subject: We received your request – Thermopair HVAC-R
+Additional headers: Reply-To: thermopair@gmail.com
+Message body:
+Hi [name],
+
+Thanks for contacting Thermopair HVAC-R. We received your request and will call you at [phone] soon to confirm the details.
+
+If it's an emergency, call us now at (774) 498-0528 (24/7).
+
+Thermopair HVAC-R

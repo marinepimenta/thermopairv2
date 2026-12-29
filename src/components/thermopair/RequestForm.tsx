@@ -6,6 +6,7 @@ import { CircleAlert, CircleCheck, Phone } from "lucide-react";
 
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
+import { sendForm } from "@/lib/wp-forms";
 import { SERVICES as ALL_SERVICES } from "@/lib/services";
 import { PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnPrimary, container } from "./ui";
 
@@ -83,7 +84,7 @@ const inputBase =
   "block min-h-12 w-full rounded-[4px] border bg-white px-3.5 font-body text-[16px] text-ink placeholder:text-steel-400 transition-colors duration-200 focus:border-ink";
 
 export default function RequestForm({ defaultService }: { defaultService?: string }) {
-  const { t, tRich, lp } = useI18n();
+  const { t, tRich, lp, lang } = useI18n();
   // Only one form per page, so stable ids keep the error-summary links simple.
   const id = (f: string) => `rf-${f}`;
 
@@ -91,6 +92,8 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
@@ -102,11 +105,20 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
   }
   const blur = (f: Field) => () => setTouched((t) => ({ ...t, [f]: true }));
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setSubmitAttempted(true);
     if (Object.keys(errors).length > 0) {
       requestAnimationFrame(() => summaryRef.current?.focus());
+      return;
+    }
+    setSending(true);
+    setFailed(false);
+    const result = await sendForm("request", { ...values, language: lang });
+    setSending(false);
+    if (result === "failed") {
+      setFailed(true);
       return;
     }
     setSent(true);
@@ -432,8 +444,25 @@ export default function RequestForm({ defaultService }: { defaultService?: strin
                 {fieldError("consent")}
               </div>
 
-              <button type="submit" className={cn(btnPrimary, "mt-7 w-full sm:w-auto sm:px-10")}>
-                {t("Send request")}
+              {failed && (
+                <p role="alert" className="mt-6 flex items-start gap-1.5 font-body text-[15px] text-err">
+                  <CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    {tRich("We couldn’t send your request. Please try again, or call us at {phone}.", {
+                      phone: (
+                        <a href={PHONE_HREF} className="tp-num font-semibold underline underline-offset-4">{PHONE_DISPLAY}</a>
+                      ),
+                    })}
+                  </span>
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={sending}
+                aria-busy={sending}
+                className={cn(btnPrimary, "mt-7 w-full disabled:opacity-70 sm:w-auto sm:px-10")}
+              >
+                {sending ? t("Sending…") : t("Send request")}
               </button>
             </form>
           )}

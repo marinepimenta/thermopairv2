@@ -6,7 +6,8 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
-import { EMAIL, SectionHeading, btnPrimary, container } from "./ui";
+import { sendForm } from "@/lib/wp-forms";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, SectionHeading, btnPrimary, container } from "./ui";
 
 /**
  * Job application form. Same validation and error-summary pattern as
@@ -179,13 +180,15 @@ function YesNoField({
 }
 
 export default function CareersForm() {
-  const { t, tRich, lp } = useI18n();
+  const { t, tRich, lp, lang } = useI18n();
   const id = (f: string) => `cf-${f}`;
 
   const [values, setValues] = useState<Values>(INITIAL);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
@@ -197,11 +200,20 @@ export default function CareersForm() {
   }
   const blur = (f: Field) => () => setTouched((t) => ({ ...t, [f]: true }));
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setSubmitAttempted(true);
     if (Object.keys(errors).length > 0) {
       requestAnimationFrame(() => summaryRef.current?.focus());
+      return;
+    }
+    setSending(true);
+    setFailed(false);
+    const result = await sendForm("careers", { ...values, language: lang });
+    setSending(false);
+    if (result === "failed") {
+      setFailed(true);
       return;
     }
     setSent(true);
@@ -448,8 +460,25 @@ export default function CareersForm() {
                 {fieldError("consent")}
               </div>
 
-              <button type="submit" className={cn(btnPrimary, "mt-7 w-full sm:w-auto sm:px-10")}>
-                {t("Send application")}
+              {failed && (
+                <p role="alert" className="mt-6 flex items-start gap-1.5 font-body text-[15px] text-err">
+                  <CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    {tRich("We couldn’t send your application. Please try again, or call us at {phone}.", {
+                      phone: (
+                        <a href={PHONE_HREF} className="tp-num font-semibold underline underline-offset-4">{PHONE_DISPLAY}</a>
+                      ),
+                    })}
+                  </span>
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={sending}
+                aria-busy={sending}
+                className={cn(btnPrimary, "mt-7 w-full disabled:opacity-70 sm:w-auto sm:px-10")}
+              >
+                {sending ? t("Sending…") : t("Send application")}
               </button>
             </form>
           )}

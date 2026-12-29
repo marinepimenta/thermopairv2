@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/cms-pull.mjs",
+    "cms:catalog": "node scripts/i18n-extract.mjs --map && node scripts/cms-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -50,6 +50,12 @@ jobs:
           # crie o secret WORDPRESS_AUTH com "usuário:senha" do privacy mode.
           # Sem acesso ou sem posts publicados, o blog mostra os posts de exemplo.
           WORDPRESS_AUTH: ${{ secrets.WORDPRESS_AUTH }}
+          # Textos e fotos editados no WordPress (scripts/cms-pull.mjs roda antes do build).
+          # Formulários: Contact Form 7 no mesmo WordPress (src/lib/wp-forms.ts).
+          # Sem os IDs dos formulários, eles continuam só mostrando o "obrigado".
+          NEXT_PUBLIC_WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://thermopairhvac.flywheelsites.com/?rest_route=' }}
+          NEXT_PUBLIC_CF7_REQUEST_FORM_ID: ${{ vars.CF7_REQUEST_FORM_ID }}
+          NEXT_PUBLIC_CF7_CAREERS_FORM_ID: ${{ vars.CF7_CAREERS_FORM_ID }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

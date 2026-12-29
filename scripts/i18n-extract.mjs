@@ -55,12 +55,13 @@ function looksLikeText(s) {
 
 const all = new Map(); // text -> Set(files)
 const client = new Set();
+let ownerOf = () => ""; // set per file: slug of the service/town a lib string belongs to
 const add = (s, file, isClient, force = false) => {
   // A literal passed to t() is always a key; elsewhere, guess from its shape.
   if (!force && !looksLikeText(s)) return;
   if (!/[A-Za-z\u00C0-\uFFFF]/.test(s)) return;
   if (!all.has(s)) all.set(s, new Set());
-  all.get(s).add(path.relative(root, file));
+  all.get(s).add(path.relative(root, file) + ownerOf());
   if (isClient) client.add(s);
 };
 
@@ -72,7 +73,20 @@ for (const file of files) {
   const isLib = file.includes(`${path.sep}lib${path.sep}`);
   const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 
+  let currentNode = null;
+  ownerOf = () => {
+    // For lib data (services, towns): the slug of the nearest object that has one.
+    if (!isLib || !currentNode) return "";
+    for (let p = currentNode.parent; p; p = p.parent) {
+      if (ts.isObjectLiteralExpression(p)) {
+        const slug = p.properties.find((pr) => ts.isPropertyAssignment(pr) && pr.name.getText(sf) === "slug");
+        if (slug && ts.isStringLiteral(slug.initializer)) return "#" + slug.initializer.text;
+      }
+    }
+    return "";
+  };
   const visit = (node, depthInFn) => {
+    currentNode = node;
     const isFn = ts.isFunctionLike(node);
     const d = depthInFn + (isFn ? 1 : 0);
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
@@ -133,6 +147,12 @@ fs.writeFileSync(
 );
 if (process.argv.includes("--write")) {
   fs.writeFileSync(path.join(SRC, "i18n", "strings.json"), JSON.stringify(keys, null, 2) + "\n");
+}
+// --map: where each string comes from, for scripts/cms-catalog.mjs.
+if (process.argv.includes("--map")) {
+  const map = Object.fromEntries(keys.map((k) => [k, [...all.get(k)].sort()]));
+  fs.mkdirSync(path.join(root, "cms"), { recursive: true });
+  fs.writeFileSync(path.join(root, "cms", "strings-map.json"), JSON.stringify(map, null, 1) + "\n");
 }
 console.log(`${keys.length} strings (${clientKeys.length} used by client components)`);
 for (const l of ["es", "pt", "hi", "zh"]) {

@@ -56,3 +56,7 @@ skills-lock.json
 
 # exemplo de variáveis (sem segredos)
 !.env.example
+
+# Content read from WordPress at build time (scripts/cms-pull.mjs)
+/src/content/wp-content.json
+/cms/strings-map.json
