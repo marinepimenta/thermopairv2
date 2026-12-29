@@ -7,13 +7,14 @@ is only a content panel, like for the blog.
 
 1. `npm run cms:catalog` lists every editable English text (787) and photo (21)
    and writes `cms/catalog.json` plus `cms/scf-field-groups.json`.
-2. In WordPress, the free plugin **Secure Custom Fields** holds one field per
+2. In WordPress, the free plugin **Advanced Custom Fields** holds one field per
    text, pre-filled with today's copy, on six pages: `site-inicio`,
    `site-servicos`, `site-area-atendida`, `site-trabalhe-conosco`,
-   `site-geral`, `site-fotos`. Import the field groups in
-   *SCF > Tools > Import* after replacing each `PAGE_ID:<slug>` with the page's
-   id (`node scripts/cms-catalog.mjs --pages cms/wp-pages.json`, where that file
-   is `{ "site-inicio": 12, … }`).
+   `site-geral`, `site-fotos` (WordPress pages "Site · …", ids in
+   `cms/wp-pages.json`). Import `cms/scf-field-groups.json` in
+   *ACF > Tools > Import*. Installed plugin: the free **Advanced Custom Fields**
+   (Flywheel's plugin directory does not offer Secure Custom Fields; the format
+   is the same).
 3. Before every build, `scripts/cms-pull.mjs` (npm `prebuild`) reads those
    pages through the REST API and writes `src/content/wp-content.json`
    (not committed). `src/i18n/dictionaries.ts` applies it on top of the code.

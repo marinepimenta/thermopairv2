@@ -54,8 +54,8 @@ jobs:
           # Formulários: Contact Form 7 no mesmo WordPress (src/lib/wp-forms.ts).
           # Sem os IDs dos formulários, eles continuam só mostrando o "obrigado".
           NEXT_PUBLIC_WORDPRESS_API_URL: ${{ vars.WORDPRESS_API_URL || 'https://thermopairhvac.flywheelsites.com/?rest_route=' }}
-          NEXT_PUBLIC_CF7_REQUEST_FORM_ID: ${{ vars.CF7_REQUEST_FORM_ID }}
-          NEXT_PUBLIC_CF7_CAREERS_FORM_ID: ${{ vars.CF7_CAREERS_FORM_ID }}
+          NEXT_PUBLIC_CF7_REQUEST_FORM_ID: ${{ vars.CF7_REQUEST_FORM_ID || '899' }}
+          NEXT_PUBLIC_CF7_CAREERS_FORM_ID: ${{ vars.CF7_CAREERS_FORM_ID || '900' }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

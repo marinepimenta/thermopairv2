@@ -3,18 +3,19 @@ Create the form in WordPress > Contact > Add New, title "Site · Service request
 and paste each block in its tab. Field names must stay exactly as below.
 
 == Form tab ==
-[text* name] [tel* phone] [email* email] [text location] [text property]
+[text* full-name] [tel* phone] [email* email] [text location] [text property]
 [text service] [text urgency] [textarea details] [text consent] [text language]
+[submit "Send"]
 
 == Mail tab (to Thermopair) ==
 To: thermopair@gmail.com
 From: Thermopair website <wordpress@thermopairhvac.flywheelsites.com>
-Subject: New service request from [name]
+Subject: New service request from [full-name]
 Additional headers: Reply-To: [email]
 Message body:
 New service request from the website.
 
-Name: [name]
+Name: [full-name]
 Phone: [phone]
 Email: [email]
 Town / address: [location]
@@ -33,10 +34,12 @@ From: Thermopair HVAC-R <wordpress@thermopairhvac.flywheelsites.com>
 Subject: We received your request – Thermopair HVAC-R
 Additional headers: Reply-To: thermopair@gmail.com
 Message body:
-Hi [name],
+Hi,
 
-Thanks for contacting Thermopair HVAC-R. We received your request and will call you at [phone] soon to confirm the details.
+Thanks for contacting Thermopair HVAC-R. We received your request and will contact you soon to confirm the details.
 
 If it's an emergency, call us now at (774) 498-0528 (24/7).
 
 Thermopair HVAC-R
+
+Created in WordPress on 2026-12-29: id 899. The auto-reply is a fixed text (no customer input) to limit abuse.

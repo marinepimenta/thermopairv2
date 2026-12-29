@@ -2,23 +2,24 @@ Contact Form 7 setup for the "Join our team" form (CareersForm.tsx).
 Create the form in WordPress > Contact > Add New, title "Site · Job application".
 
 == Form tab ==
-[text* name] [tel* phone] [email* email] [text location] [text role]
+[text* full-name] [tel* phone] [email* email] [text location] [text job-role]
 [text experience] [text certified] [text license] [text oncall] [textarea about]
 [text consent] [text language]
+[submit "Send"]
 
 == Mail tab (to Thermopair) ==
 To: thermopair@gmail.com
 From: Thermopair website <wordpress@thermopairhvac.flywheelsites.com>
-Subject: New job application from [name]
+Subject: New job application from [full-name]
 Additional headers: Reply-To: [email]
 Message body:
 New job application from the website.
 
-Name: [name]
+Name: [full-name]
 Phone: [phone]
 Email: [email]
 Town: [location]
-Role: [role]
+Role: [job-role]
 Experience: [experience]
 EPA certified: [certified]
 Driver's license: [license]
@@ -35,8 +36,10 @@ From: Thermopair HVAC-R <wordpress@thermopairhvac.flywheelsites.com>
 Subject: We received your application – Thermopair HVAC-R
 Additional headers: Reply-To: thermopair@gmail.com
 Message body:
-Hi [name],
+Hi,
 
 Thanks for your interest in working with Thermopair HVAC-R. We received your application and will get back to you soon.
 
 Thermopair HVAC-R
+
+Created in WordPress on 2026-12-29: id 900. The auto-reply is a fixed text (no customer input) to limit abuse.

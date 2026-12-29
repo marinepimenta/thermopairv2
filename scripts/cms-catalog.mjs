@@ -23,7 +23,8 @@ import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const map = JSON.parse(fs.readFileSync(path.join(root, "cms", "strings-map.json"), "utf8"));
 const pagesArg = process.argv.indexOf("--pages");
-const pageIds = pagesArg > -1 ? JSON.parse(fs.readFileSync(process.argv[pagesArg + 1], "utf8")) : {};
+const pagesFile = pagesArg > -1 ? process.argv[pagesArg + 1] : path.join(root, "cms", "wp-pages.json");
+const pageIds = fs.existsSync(pagesFile) ? JSON.parse(fs.readFileSync(pagesFile, "utf8")) : {};
 
 const hash = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 10);
 
@@ -184,7 +185,7 @@ const groups = PAGES.filter((p) => tabs.has(p.slug)).map((p, i) => {
   };
 });
 
-fs.writeFileSync(path.join(root, "cms", "catalog.json"), JSON.stringify({ pages: PAGES, ...catalog }, null, 1) + "\n");
+fs.writeFileSync(path.join(root, "cms", "catalog.json"), JSON.stringify({ pages: PAGES.map((p) => ({ ...p, id: pageIds[p.slug] ?? null })), ...catalog }, null, 1) + "\n");
 fs.writeFileSync(path.join(root, "cms", "scf-field-groups.json"), JSON.stringify(groups, null, 1) + "\n");
 const count = (s) => [...(tabs.get(s)?.values() ?? [])].reduce((n, l) => n + l.length, 0);
 console.log(`${Object.keys(catalog.texts).length} texts, ${Object.keys(catalog.images).length} photos`);

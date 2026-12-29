@@ -26,11 +26,14 @@ export const formsConnected = (kind: FormKind) => Boolean(API && IDS[kind]);
 /** Works for both …/wp-json and …/?rest_route= roots: the route is appended as is. */
 const endpoint = (id: string) => `${API}/contact-form-7/v1/contact-forms/${id}/feedback`;
 
+/** WordPress reserves some names ("name"), so these fields go under another one. */
+const RENAME: Record<string, string> = { name: "full-name", role: "job-role" };
+
 export async function sendForm(kind: FormKind, fields: Record<string, string | boolean>): Promise<SendResult> {
   const id = IDS[kind];
   if (!API || !id) return "not-configured";
   const body = new FormData();
-  for (const [k, v] of Object.entries(fields)) body.append(k, typeof v === "boolean" ? (v ? "Yes" : "No") : v);
+  for (const [k, v] of Object.entries(fields)) body.append(RENAME[k] ?? k, typeof v === "boolean" ? (v ? "Yes" : "No") : v);
   body.append("_wpcf7", id);
   body.append("_wpcf7_version", CF7_VERSION);
   body.append("_wpcf7_locale", "en_US");

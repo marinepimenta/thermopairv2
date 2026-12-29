@@ -2,27 +2,33 @@
  "pages": [
   {
    "slug": "site-inicio",
-   "title": "Site · Página inicial"
+   "title": "Site · Página inicial",
+   "id": 27
   },
   {
    "slug": "site-servicos",
-   "title": "Site · Serviços"
+   "title": "Site · Serviços",
+   "id": 29
   },
   {
    "slug": "site-area-atendida",
-   "title": "Site · Área atendida"
+   "title": "Site · Área atendida",
+   "id": 31
   },
   {
    "slug": "site-trabalhe-conosco",
-   "title": "Site · Trabalhe conosco"
+   "title": "Site · Trabalhe conosco",
+   "id": 33
   },
   {
    "slug": "site-geral",
-   "title": "Site · Topo, rodapé e geral"
+   "title": "Site · Topo, rodapé e geral",
+   "id": 35
   },
   {
    "slug": "site-fotos",
-   "title": "Site · Fotos"
+   "title": "Site · Fotos",
+   "id": 37
   }
  ],
  "texts": {

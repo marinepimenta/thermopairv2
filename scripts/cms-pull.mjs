@@ -58,8 +58,10 @@ async function main() {
     pages = JSON.parse(fs.readFileSync(process.env.CMS_CONTENT_FILE, "utf8"));
     result.source = `file:${path.basename(process.env.CMS_CONTENT_FILE)}`;
   } else if (API) {
-    const slugs = catalog.pages.map((p) => p.slug).join(",");
-    pages = await get(wpUrl("/wp/v2/pages", `slug=${slugs}&_fields=slug,acf&per_page=20`));
+    // By id, so renaming a page in WordPress changes nothing (ids: cms/wp-pages.json).
+    const ids = catalog.pages.map((p) => p.id).filter(Boolean).join(",");
+    if (!ids) throw new Error("no WordPress page ids in cms/catalog.json");
+    pages = await get(wpUrl("/wp/v2/pages", `include=${ids}&_fields=id,slug,acf&acf_format=standard&per_page=20`));
     result.source = "wordpress";
   } else {
     console.log("cms: WORDPRESS_API_URL not set, building from the code only");
